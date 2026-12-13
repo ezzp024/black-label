@@ -387,21 +387,6 @@
     .footer-meta a { color: var(--lime); text-decoration: none; }
     .footer-meta a:hover { text-decoration: underline; }
 
-    /* ── toast ── */
-    .toast {
-        position: fixed; z-index: 120; left: 50%; bottom: 22px;
-        transform: translate(-50%, 140%);
-        background: var(--green); color: var(--lime);
-        border: 1px solid rgba(221, 242, 71, 0.35);
-        border-radius: 3px; padding: 11px 18px;
-        font-size: 0.76rem; font-weight: 700; text-align: center;
-        box-shadow: 0 14px 40px rgba(0, 0, 0, 0.2);
-        transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
-        max-width: calc(100vw - 32px);
-        pointer-events: none;
-    }
-    .toast.show { transform: translate(-50%, 0); }
-
     /* ── product media viewer ── */
     .media-modal {
         position: fixed; inset: 0; z-index: 300;
@@ -1006,23 +991,11 @@
     </div>
 </div>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
 <script>
     (function () {
         'use strict';
 
-        var toast = document.getElementById('toast');
-        var toastTimer;
-
-        function showToast(message) {
-            toast.textContent = message;
-            toast.classList.add('show');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
-        }
-
-        function fallbackCopy(text, message) {
+        function fallbackCopy(text) {
             var area = document.createElement('textarea');
             area.value = text;
             area.setAttribute('readonly', '');
@@ -1032,16 +1005,13 @@
             area.select();
             try { document.execCommand('copy'); } catch (e) {}
             document.body.removeChild(area);
-            showToast(message || 'הועתק ללוח');
         }
 
-        function copyText(text, message) {
+        function copyText(text) {
             if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(text).then(function () {
-                    showToast(message || 'הועתק ללוח');
-                }, function () { fallbackCopy(text, message); });
+                navigator.clipboard.writeText(text).catch(function () { fallbackCopy(text); });
             } else {
-                fallbackCopy(text, message);
+                fallbackCopy(text);
             }
         }
 
@@ -1052,9 +1022,9 @@
                 var weight = chip.getAttribute('data-weight') || '';
                 var price = chip.getAttribute('data-price') || '';
                 var text = product + ' — ' + weight + ' — ' + price;
-                copyText(text, 'הועתק: ' + product + ' · ' + price);
+                copyText(text);
                 chip.classList.add('copied');
-                setTimeout(function () { chip.classList.remove('copied'); }, 900);
+                setTimeout(function () { chip.classList.remove('copied'); }, 1200);
             });
         });
 
