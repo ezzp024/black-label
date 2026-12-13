@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#123B2A">
 <title>BLACK LABEL — מחירון 2026</title>
-<meta name="description" content="המחירון של BLACK LABEL — 12 מוצרים, 41 מחירים, מעודכן ל־13.12.2026. פרח, רפואי, חשיש, מון רוקס, וויפים, אכיל ומארז. לוחצים על כפתור ההעתקה ליד כל מחיר ומקבלים את שם המוצר והמחיר המדויק.">
+<meta name="description" content="המחירון של BLACK LABEL — 12 מוצרים, 41 מחירים, מעודכן ל־13.12.2026, משלוח חינם. פרח, רפואי, חשיש, מון רוקס, וויפים, אכיל ומארז. לוחצים על ״העתק״ ליד כל מחיר ומקבלים את שם המוצר, הכמות והמחיר המדויק.">
 <meta property="og:title" content="BLACK LABEL — מחירון 2026">
 <meta property="og:description" content="12 מוצרים. 41 מחירים. מעודכן ל־13.12.2026. כפתור העתקה ליד כל מחיר.">
 <meta property="og:type" content="website">
@@ -291,26 +291,38 @@
         grid-column: 2; grid-row: 2; margin-top: 3px;
     }
     .price-chip {
-        display: inline-flex; align-items: center; gap: 7px;
+        display: inline-flex; align-items: center; gap: 6px;
         border: 1px solid var(--line-strong); background: var(--card);
-        border-radius: 999px; padding: 7px 11px; cursor: copy;
+        border-radius: 999px; padding: 6px 9px; cursor: copy;
         color: var(--ink); text-align: right;
         transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
-    .price-chip svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 1.8; opacity: 0.45; flex-shrink: 0; }
+    .price-chip svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 1.8; opacity: 0.5; flex-shrink: 0; }
     .price-chip .w { font-size: 0.68rem; color: var(--muted); white-space: nowrap; transition: color 0.15s ease; }
     .price-chip .p {
         font-family: 'Space Grotesk', sans-serif; font-size: 0.78rem;
         font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap;
     }
+    .price-chip .copy-label {
+        display: inline-flex; align-items: center; gap: 4px;
+        padding-right: 8px; margin-right: 1px;
+        border-right: 1px solid var(--line);
+        color: var(--green); font-size: 0.64rem; font-weight: 800;
+        white-space: nowrap;
+    }
+    .price-chip .copy-label svg { opacity: 0.7; }
     .price-chip:hover, .price-chip:focus-visible {
         background: var(--lime); border-color: var(--green); outline: none;
     }
     .price-chip:hover .w, .price-chip:focus-visible .w { color: var(--ink); }
     .price-chip:hover svg, .price-chip:focus-visible svg { opacity: 1; }
+    .price-chip:hover .copy-label, .price-chip:focus-visible .copy-label {
+        color: var(--ink); border-right-color: rgba(16, 21, 15, 0.25);
+    }
     .price-chip.copied { background: var(--green); border-color: var(--green); color: var(--lime); }
     .price-chip.copied .w { color: var(--lime); opacity: 0.72; }
     .price-chip.copied svg { opacity: 1; }
+    .price-chip.copied .copy-label { color: var(--lime); border-right-color: rgba(221, 242, 71, 0.4); }
     .product-note { font-size: 0.64rem; color: var(--muted); white-space: nowrap; }
 
     /* ── delivery strip ── */
@@ -330,6 +342,10 @@
         font-size: 0.66rem; font-weight: 600; color: var(--ink-2);
         border: 1px solid var(--line-strong); border-radius: 999px;
         padding: 5px 9px;
+    }
+    .delivery-note {
+        grid-column: 1 / -1;
+        font-size: 0.68rem; color: var(--muted); line-height: 1.6;
     }
 
     /* ── footer ── */
@@ -472,7 +488,7 @@
                 <span class="overline">BLACK LABEL / PRICE LIST 2026</span>
                 <h1 id="hero-title">המחירון<span class="dot">.</span></h1>
                 <p class="hero-lead">12 מוצרים. 41 מחירים. בלי להתמקח.</p>
-                <p class="hero-sub">בכל שורת מחיר יש כפתור העתקה. לוחצים — ומקבלים את שם המוצר והמחיר המדויק.</p>
+                <p class="hero-sub">בכל מחיר יש כפתור העתק. לוחצים — ומקבלים את שם המוצר, הכמות והמחיר המדויק.</p>
                 <div class="hero-actions">
                     <a class="btn btn-lime" href="#flower">למחירון
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg>
@@ -485,7 +501,7 @@
                 </dl>
             </div>
             <div class="hero-visual" aria-hidden="true">
-                <div class="hero-tag">מס 15 חממה · מ־₪250</div>
+                <div class="hero-tag">מס 15 חממה · מ־₪300</div>
                 <figure class="hero-main">
                     <img src="assets/no15-greenhouse.webp" alt="">
                 </figure>
@@ -497,14 +513,14 @@
 
     <div class="ticker">
         <div class="wrap ticker-inner">
-            <span>12 מוצרים</span><i>✦</i><span>41 מחירים</span><i>✦</i><span>7 אזורי משלוח</span><i>✦</i><span>עודכן 13.12.2026</span>
+            <span>12 מוצרים</span><i>✦</i><span>41 מחירים</span><i>✦</i><span>משלוח חינם</span><i>✦</i><span>עודכן 13.12.2026</span>
         </div>
     </div>
 
     <div class="hint">
         <div class="wrap hint-inner">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg>
-            <span>לוחצים על כפתור ההעתקה ליד כל מחיר — <b>שם המוצר והמחיר המדויק</b> מועתקים ללוח.</span>
+            <span>לוחצים על <b>העתק</b> ליד כל מחיר — <b>שם המוצר, הכמות והמחיר</b> מועתקים ללוח.</span>
         </div>
     </div>
 
@@ -531,11 +547,11 @@
                         <p class="product-meta">חממה · פרחים צפופים וטריכומות עשירות</p>
                     </div>
                     <div class="product-prices">
-                        <button class="price-chip" type="button" data-product="מס 15 חממה" data-weight="10 גרם" data-price="₪250" aria-label="העתקת מס 15 חממה — 10 גרם — ₪250"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg><span class="w">10 גרם</span><span class="p">₪250</span></button>
-                        <button class="price-chip" type="button" data-product="מס 15 חממה" data-weight="20 גרם" data-price="₪400" aria-label="העתקת מס 15 חממה — 20 גרם — ₪400"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg><span class="w">20 גרם</span><span class="p">₪400</span></button>
-                        <button class="price-chip" type="button" data-product="מס 15 חממה" data-weight="30 גרם" data-price="₪550" aria-label="העתקת מס 15 חממה — 30 גרם — ₪550"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg><span class="w">30 גרם</span><span class="p">₪550</span></button>
-                        <button class="price-chip" type="button" data-product="מס 15 חממה" data-weight="50 גרם" data-price="₪850" aria-label="העתקת מס 15 חממה — 50 גרם — ₪850"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg><span class="w">50 גרם</span><span class="p">₪850</span></button>
-                        <button class="price-chip" type="button" data-product="מס 15 חממה" data-weight="100 גרם" data-price="₪1,500" aria-label="העתקת מס 15 חממה — 100 גרם — ₪1,500"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg><span class="w">100 גרם</span><span class="p">₪1,500</span></button>
+                        <button class="price-chip" type="button" data-product="מס 15 חממה" data-weight="10 גרם" data-price="₪300" aria-label="העתקת מס 15 חממה — 10 גרם — ₪300"><span class="w">10 גרם</span><span class="p">₪300</span><span class="copy-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg>העתק</span></button>
+                        <button class="price-chip" type="button" data-product="מס 15 חממה" data-weight="20 גרם" data-price="₪450" aria-label="העתקת מס 15 חממה — 20 גרם — ₪450"><span class="w">20 גרם</span><span class="p">₪450</span><span class="copy-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg>העתק</span></button>
+                        <button class="price-chip" type="button" data-product="מס 15 חממה" data-weight="30 גרם" data-price="₪600" aria-label="העתקת מס 15 חממה — 30 גרם — ₪600"><span class="w">30 גרם</span><span class="p">₪600</span><span class="copy-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg>העתק</span></button>
+                        <button class="price-chip" type="button" data-product="מס 15 חממה" data-weight="50 גרם" data-price="₪900" aria-label="העתקת מס 15 חממה — 50 גרם — ₪900"><span class="w">50 גרם</span><span class="p">₪900</span><span class="copy-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg>העתק</span></button>
+                        <button class="price-chip" type="button" data-product="מס 15 חממה" data-weight="100 גרם" data-price="₪1,550" aria-label="העתקת מס 15 חממה — 100 גרם — ₪1,550"><span class="w">100 גרם</span><span class="p">₪1,550</span><span class="copy-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg>העתק</span></button>
                     </div>
                 </article>
 
@@ -551,9 +567,9 @@
                         <p class="product-meta">קאלי 26 · תות, אשכולית מסוכרת ודיזל</p>
                     </div>
                     <div class="product-prices">
-                        <button class="price-chip" type="button" data-product="Screamberry 26" data-weight="5 גרם" data-price="₪400" aria-label="העתקת Screamberry 26 — 5 גרם — ₪400"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg><span class="w">5 גרם</span><span class="p">₪400</span></button>
-                        <button class="price-chip" type="button" data-product="Screamberry 26" data-weight="10 גרם" data-price="₪650" aria-label="העתקת Screamberry 26 — 10 גרם — ₪650"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg><span class="w">10 גרם</span><span class="p">₪650</span></button>
-                        <button class="price-chip" type="button" data-product="Screamberry 26" data-weight="20 גרם" data-price="₪1,100" aria-label="העתקת Screamberry 26 — 20 גרם — ₪1,100"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg><span class="w">20 גרם</span><span class="p">₪1,100</span></button>
+                        <button class="price-chip" type="button" data-product="Screamberry 26" data-weight="5 גרם" data-price="₪450" aria-label="העתקת Screamberry 26 — 5 גרם — ₪450"><span class="w">5 גרם</span><span class="p">₪450</span><span class="copy-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg>העתק</span></button>
+                        <button class="price-chip" type="button" data-product="Screamberry 26" data-weight="10 גרם" data-price="₪700" aria-label="העתקת Screamberry 26 — 10 גרם — ₪700"><span class="w">10 גרם</span><span class="p">₪700</span><span class="copy-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg>העתק</span></button>
+                        <button class="price-chip" type="button" data-product="Screamberry 26" data-weight="20 גרם" data-price="₪1,150" aria-label="העתקת Screamberry 26 — 20 גרם — ₪1,150"><span class="w">20 גרם</span><span class="p">₪1,150</span><span class="copy-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg>העתק</span></button>
                     </div>
                 </article>
 
@@ -569,10 +585,10 @@
                         <p class="product-meta">קאלי 21 · ענבים, פירות יער ומתיקות קרמית</p>
                     </div>
                     <div class="product-prices">
-                        <button class="price-chip" type="button" data-product="Zkittelz 21" data-weight="5 גרם" data-price="₪350" aria-label="העתקת Zkittelz 21 — 5 גרם — ₪350"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg><span class="w">5 גרם</span><span class="p">₪350</span></button>
-                        <button class="price-chip" type="button" data-product="Zkittelz 21" data-weight="10 גרם" data-price="₪600" aria-label="העתקת Zkittelz 21 — 10 גרם — ₪600"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg><span class="w">10 גרם</span><span class="p">₪600</span></button>
-                        <button class="price-chip" type="button" data-product="Zkittelz 21" data-weight="20 גרם" data-price="₪1,000" aria-label="העתקת Zkittelz 21 — 20 גרם — ₪1,000"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg><span class="w">20 גרם</span><span class="p">₪1,000</span></button>
-                        <button class="price-chip" type="button" data-product="Zkittelz 21" data-weight="30 גרם" data-price="₪1,350" aria-label="העתקת Zkittelz 21 — 30 גרם — ₪1,350"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg><span class="w">30 גרם</span><span class="p">₪1,350</span></button>
+                        <button class="price-chip" type="button" data-product="Zkittelz 21" data-weight="5 גרם" data-price="₪400" aria-label="העתקת Zkittelz 21 — 5 גרם — ₪400"><span class="w">5 גרם</span><span class="p">₪400</span><span class="copy-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg>העתק</span></button>
+                        <button class="price-chip" type="button" data-product="Zkittelz 21" data-weight="10 גרם" data-price="₪650" aria-label="העתקת Zkittelz 21 — 10 גרם — ₪650"><span class="w">10 גרם</span><span class="p">₪650</span><span class="copy-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg>העתק</span></button>
+                        <button class="price-chip" type="button" data-product="Zkittelz 21" data-weight="20 גרם" data-price="₪1,050" aria-label="העתקת Zkittelz 21 — 20 גרם — ₪1,050"><span class="w">20 גרם</span><span class="p">₪1,050</span><span class="copy-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg>העתק</span></button>
+                        <button class="price-chip" type="button" data-product="Zkittelz 21" data-weight="30 גרם" data-price="₪1,400" aria-label="העתקת Zkittelz 21 — 30 גרם — ₪1,400"><span class="w">30 גרם</span><span class="p">₪1,400</span><span class="copy-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg>העתק</span></button>
                     </div>
                 </article>
 
@@ -588,10 +604,10 @@
                         <p class="product-meta">בוטיק 12 · שום, דיזל ואדמה</p>
                     </div>
                     <div class="product-prices">
-                        <button class="price-chip" type="button" data-product="GMO 12" data-weight="10 גרם" data-price="₪250" aria-label="העתקת GMO 12 — 10 גרם — ₪250"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg><span class="w">10 גרם</span><span class="p">₪250</span></button>
-                        <button class="price-chip" type="button" data-product="GMO 12" data-weight="20 גרם" data-price="₪400" aria-label="העתקת GMO 12 — 20 גרם — ₪400"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg><span class="w">20 גרם</span><span class="p">₪400</span></button>
-                        <button class="price-chip" type="button" data-product="GMO 12" data-weight="30 גרם" data-price="₪550" aria-label="העתקת GMO 12 — 30 גרם — ₪550"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg><span class="w">30 גרם</span><span class="p">₪550</span></button>
-                        <button class="price-chip" type="button" data-product="GMO 12" data-weight="50 גרם" data-price="₪900" aria-label="העתקת GMO 12 — 50 גרם — ₪900"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg><span class="w">50 גרם</span><span class="p">₪900</span></button>
+                        <button class="price-chip" type="button" data-product="GMO 12" data-weight="10 גרם" data-price="₪300" aria-label="העתקת GMO 12 — 10 גרם — ₪300"><span class="w">10 גרם</span><span class="p">₪300</span><span class="copy-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg>העתק</span></button>
+                        <button class="price-chip" type="button" data-product="GMO 12" data-weight="20 גרם" data-price="₪450" aria-label="העתקת GMO 12 — 20 גרם — ₪450"><span class="w">20 גרם</span><span class="p">₪450</span><span class="copy-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg>העתק</span></button>
+                        <button class="price-chip" type="button" data-product="GMO 12" data-weight="30 גרם" data-price="₪600" aria-label="העתקת GMO 12 — 30 גרם — ₪600"><span class="w">30 גרם</span><span class="p">₪600</span><span class="copy-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg>העתק</span></button>
+                        <button class="price-chip" type="button" data-product="GMO 12" data-weight="50 גרם" data-price="₪950" aria-label="העתקת GMO 12 — 50 גרם — ₪950"><span class="w">50 גרם</span><span class="p">₪950</span><span class="copy-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg>העתק</span></button>
                     </div>
                 </article>
 
@@ -607,7 +623,7 @@
                         <p class="product-meta">בוטיק 13 · דיזל, אורן ואדמה</p>
                     </div>
                     <div class="product-prices">
-                        <button class="price-chip" type="button" data-product="Gorilla 13" data-weight="10 גרם" data-price="₪250" aria-label="העתקת Gorilla 13 — 10 גרם — ₪250"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg><span class="w">10 גרם</span><span class="p">₪250</span></button>
+                        <button class="price-chip" type="button" data-product="Gorilla 13" data-weight="10 גרם" data-price="₪300" aria-label="העתקת Gorilla 13 — 10 גרם — ₪300"><span class="w">10 גרם</span><span class="p">₪300</span><span class="copy-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg>העתק</span></button>
                         <span class="product-note">20 / 30 / 50 גרם — לפי מלאי</span>
                     </div>
                 </article>
@@ -639,10 +655,10 @@
                         <p class="product-meta">טווח נגיש · אריזות סגורות · לפי זמינות</p>
                     </div>
                     <div class="product-prices">
-                        <button class="price-chip" type="button" data-product="רפואי סילבר" data-weight="1 גרם" data-price="₪350" aria-label="העתקת רפואי סילבר — 1 גרם — ₪350"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg><span class="w">1 גרם</span><span class="p">₪350</span></button>
-                        <button class="price-chip" type="button" data-product="רפואי סילבר" data-weight="2 גרם" data-price="₪600" aria-label="העתקת רפואי סילבר — 2 גרם — ₪600"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg><span class="w">2 גרם</span><span class="p">₪600</span></button>
-                        <button class="price-chip" type="button" data-product="רפואי סילבר" data-weight="3 גרם" data-price="₪850" aria-label="העתקת רפואי סילבר — 3 גרם — ₪850"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg><span class="w">3 גרם</span><span class="p">₪850</span></button>
-                        <button class="price-chip" type="button" data-product="רפואי סילבר" data-weight="5 גרם" data-price="₪1,200" aria-label="העתקת רפואי סילבר — 5 גרם — ₪1,200"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg><span class="w">5 גרם</span><span class="p">₪1,200</span></button>
+                        <button class="price-chip" type="button" data-product="רפואי סילבר" data-weight="1 גרם" data-price="₪400" aria-label="העתקת רפואי סילבר — 1 גרם — ₪400"><span class="w">1 גרם</span><span class="p">₪400</span><span class="copy-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg>העתק</span></button>
+                        <button class="price-chip" type="button" data-product="רפואי סילבר" data-weight="2 גרם" data-price="₪650" aria-label="העתקת רפואי סילבר — 2 גרם — ₪650"><span class="w">2 גרם</span><span class="p">₪650</span><span class="copy-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg>העתק</span></button>
+                        <button class="price-chip" type="button" data-product="רפואי סילבר" data-weight="3 גרם" data-price="₪900" aria-label="העתקת רפואי סילבר — 3 גרם — ₪900"><span class="w">3 גרם</span><span class="p">₪900</span><span class="copy-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg>העתק</span></button>
+                        <button class="price-chip" type="button" data-product="רפואי סילבר" data-weight="5 גרם" data-price="₪1,250" aria-label="העתקת רפואי סילבר — 5 גרם — ₪1,250"><span class="w">5 גרם</span><span class="p">₪1,250</span><span class="copy-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg>העתק</span></button>
                     </div>
                 </article>
 
@@ -658,10 +674,10 @@
                         <p class="product-meta">פרימיום · בקרת איכות מחמירה</p>
                     </div>
                     <div class="product-prices">
-                        <button class="price-chip" type="button" data-product="רפואי גולד" data-weight="1 גרם" data-price="₪400" aria-label="העתקת רפואי גולד — 1 גרם — ₪400"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg><span class="w">1 גרם</span><span class="p">₪400</span></button>
-                        <button class="price-chip" type="button" data-product="רפואי גולד" data-weight="2 גרם" data-price="₪750" aria-label="העתקת רפואי גולד — 2 גרם — ₪750"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg><span class="w">2 גרם</span><span class="p">₪750</span></button>
-                        <button class="price-chip" type="button" data-product="רפואי גולד" data-weight="3 גרם" data-price="₪1,000" aria-label="העתקת רפואי גולד — 3 גרם — ₪1,000"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg><span class="w">3 גרם</span><span class="p">₪1,000</span></button>
-                        <button class="price-chip" type="button" data-product="רפואי גולד" data-weight="5 גרם" data-price="₪1,500" aria-label="העתקת רפואי גולד — 5 גרם — ₪1,500"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg><span class="w">5 גרם</span><span class="p">₪1,500</span></button>
+                        <button class="price-chip" type="button" data-product="רפואי גולד" data-weight="1 גרם" data-price="₪450" aria-label="העתקת רפואי גולד — 1 גרם — ₪450"><span class="w">1 גרם</span><span class="p">₪450</span><span class="copy-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg>העתק</span></button>
+                        <button class="price-chip" type="button" data-product="רפואי גולד" data-weight="2 גרם" data-price="₪800" aria-label="העתקת רפואי גולד — 2 גרם — ₪800"><span class="w">2 גרם</span><span class="p">₪800</span><span class="copy-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg>העתק</span></button>
+                        <button class="price-chip" type="button" data-product="רפואי גולד" data-weight="3 גרם" data-price="₪1,050" aria-label="העתקת רפואי גולד — 3 גרם — ₪1,050"><span class="w">3 גרם</span><span class="p">₪1,050</span><span class="copy-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg>העתק</span></button>
+                        <button class="price-chip" type="button" data-product="רפואי גולד" data-weight="50 גרם" data-price="₪1,550" aria-label="העתקת רפואי גולד — 50 גרם — ₪1,550"><span class="w">50 גרם</span><span class="p">₪1,550</span><span class="copy-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg>העתק</span></button>
                     </div>
                 </article>
 
@@ -692,8 +708,8 @@
                         <p class="product-meta">מסורתי · גוון חום־אדמדם, מרקם דחוס וארומה עמוקה</p>
                     </div>
                     <div class="product-prices">
-                        <button class="price-chip" type="button" data-product="חשיש לבנוני" data-weight="50 גרם" data-price="₪800" aria-label="העתקת חשיש לבנוני — 50 גרם — ₪800"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg><span class="w">50 גרם</span><span class="p">₪800</span></button>
-                        <button class="price-chip" type="button" data-product="חשיש לבנוני" data-weight="100 גרם" data-price="₪1,400" aria-label="העתקת חשיש לבנוני — 100 גרם — ₪1,400"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg><span class="w">100 גרם</span><span class="p">₪1,400</span></button>
+                        <button class="price-chip" type="button" data-product="חשיש לבנוני" data-weight="50 גרם" data-price="₪850" aria-label="העתקת חשיש לבנוני — 50 גרם — ₪850"><span class="w">50 גרם</span><span class="p">₪850</span><span class="copy-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg>העתק</span></button>
+                        <button class="price-chip" type="button" data-product="חשיש לבנוני" data-weight="100 גרם" data-price="₪1,450" aria-label="העתקת חשיש לבנוני — 100 גרם — ₪1,450"><span class="w">100 גרם</span><span class="p">₪1,450</span><span class="copy-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg>העתק</span></button>
                         <span class="product-note">כמויות אחרות — לפי מלאי</span>
                     </div>
                 </article>
@@ -724,12 +740,12 @@
                         <p class="product-meta">תפרחה מצופה טריכומות · עוצמתי</p>
                     </div>
                     <div class="product-prices">
-                        <button class="price-chip" type="button" data-product="מון רוקס" data-weight="5 גרם" data-price="₪300" aria-label="העתקת מון רוקס — 5 גרם — ₪300"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg><span class="w">5 גרם</span><span class="p">₪300</span></button>
-                        <button class="price-chip" type="button" data-product="מון רוקס" data-weight="10 גרם" data-price="₪450" aria-label="העתקת מון רוקס — 10 גרם — ₪450"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg><span class="w">10 גרם</span><span class="p">₪450</span></button>
-                        <button class="price-chip" type="button" data-product="מון רוקס" data-weight="20 גרם" data-price="₪700" aria-label="העתקת מון רוקס — 20 גרם — ₪700"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg><span class="w">20 גרם</span><span class="p">₪700</span></button>
-                        <button class="price-chip" type="button" data-product="מון רוקס" data-weight="30 גרם" data-price="₪850" aria-label="העתקת מון רוקס — 30 גרם — ₪850"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg><span class="w">30 גרם</span><span class="p">₪850</span></button>
-                        <button class="price-chip" type="button" data-product="מון רוקס" data-weight="50 גרם" data-price="₪1,100" aria-label="העתקת מון רוקס — 50 גרם — ₪1,100"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg><span class="w">50 גרם</span><span class="p">₪1,100</span></button>
-                        <button class="price-chip" type="button" data-product="מון רוקס" data-weight="100 גרם" data-price="₪1,900" aria-label="העתקת מון רוקס — 100 גרם — ₪1,900"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg><span class="w">100 גרם</span><span class="p">₪1,900</span></button>
+                        <button class="price-chip" type="button" data-product="מון רוקס" data-weight="5 גרם" data-price="₪350" aria-label="העתקת מון רוקס — 5 גרם — ₪350"><span class="w">5 גרם</span><span class="p">₪350</span><span class="copy-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg>העתק</span></button>
+                        <button class="price-chip" type="button" data-product="מון רוקס" data-weight="10 גרם" data-price="₪500" aria-label="העתקת מון רוקס — 10 גרם — ₪500"><span class="w">10 גרם</span><span class="p">₪500</span><span class="copy-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg>העתק</span></button>
+                        <button class="price-chip" type="button" data-product="מון רוקס" data-weight="20 גרם" data-price="₪750" aria-label="העתקת מון רוקס — 20 גרם — ₪750"><span class="w">20 גרם</span><span class="p">₪750</span><span class="copy-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg>העתק</span></button>
+                        <button class="price-chip" type="button" data-product="מון רוקס" data-weight="30 גרם" data-price="₪900" aria-label="העתקת מון רוקס — 30 גרם — ₪900"><span class="w">30 גרם</span><span class="p">₪900</span><span class="copy-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg>העתק</span></button>
+                        <button class="price-chip" type="button" data-product="מון רוקס" data-weight="50 גרם" data-price="₪1,150" aria-label="העתקת מון רוקס — 50 גרם — ₪1,150"><span class="w">50 גרם</span><span class="p">₪1,150</span><span class="copy-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg>העתק</span></button>
+                        <button class="price-chip" type="button" data-product="מון רוקס" data-weight="100 גרם" data-price="₪1,950" aria-label="העתקת מון רוקס — 100 גרם — ₪1,950"><span class="w">100 גרם</span><span class="p">₪1,950</span><span class="copy-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg>העתק</span></button>
                     </div>
                 </article>
 
@@ -745,9 +761,9 @@
                         <p class="product-meta">Disposable · 510 · Live Resin · לפי זמינות</p>
                     </div>
                     <div class="product-prices">
-                        <button class="price-chip" type="button" data-product="וויפים קנאביס" data-weight="יחידה 1" data-price="₪300" aria-label="העתקת וויפים קנאביס — יחידה 1 — ₪300"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg><span class="w">יחידה 1</span><span class="p">₪300</span></button>
-                        <button class="price-chip" type="button" data-product="וויפים קנאביס" data-weight="2 יחידות" data-price="₪550" aria-label="העתקת וויפים קנאביס — 2 יחידות — ₪550"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg><span class="w">2 יחידות</span><span class="p">₪550</span></button>
-                        <button class="price-chip" type="button" data-product="וויפים קנאביס" data-weight="3 יחידות" data-price="₪800" aria-label="העתקת וויפים קנאביס — 3 יחידות — ₪800"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg><span class="w">3 יחידות</span><span class="p">₪800</span></button>
+                        <button class="price-chip" type="button" data-product="וויפים קנאביס" data-weight="יחידה 1" data-price="₪350" aria-label="העתקת וויפים קנאביס — יחידה 1 — ₪350"><span class="w">יחידה 1</span><span class="p">₪350</span><span class="copy-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg>העתק</span></button>
+                        <button class="price-chip" type="button" data-product="וויפים קנאביס" data-weight="2 יחידות" data-price="₪600" aria-label="העתקת וויפים קנאביס — 2 יחידות — ₪600"><span class="w">2 יחידות</span><span class="p">₪600</span><span class="copy-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg>העתק</span></button>
+                        <button class="price-chip" type="button" data-product="וויפים קנאביס" data-weight="3 יחידות" data-price="₪850" aria-label="העתקת וויפים קנאביס — 3 יחידות — ₪850"><span class="w">3 יחידות</span><span class="p">₪850</span><span class="copy-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg>העתק</span></button>
                     </div>
                 </article>
 
@@ -778,10 +794,10 @@
                         <p class="product-warn">מינון קטן, לא לנהוג, להרחיק מילדים.</p>
                     </div>
                     <div class="product-prices">
-                        <button class="price-chip" type="button" data-product="עוגיות קנאביס 350MG" data-weight="5 עוגיות" data-price="₪350" aria-label="העתקת עוגיות קנאביס 350MG — 5 עוגיות — ₪350"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg><span class="w">5 עוגיות</span><span class="p">₪350</span></button>
-                        <button class="price-chip" type="button" data-product="עוגיות קנאביס 350MG" data-weight="10 עוגיות" data-price="₪450" aria-label="העתקת עוגיות קנאביס 350MG — 10 עוגיות — ₪450"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg><span class="w">10 עוגיות</span><span class="p">₪450</span></button>
-                        <button class="price-chip" type="button" data-product="עוגיות קנאביס 350MG" data-weight="20 עוגיות" data-price="₪800" aria-label="העתקת עוגיות קנאביס 350MG — 20 עוגיות — ₪800"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg><span class="w">20 עוגיות</span><span class="p">₪800</span></button>
-                        <button class="price-chip" type="button" data-product="עוגיות קנאביס 350MG" data-weight="50 עוגיות" data-price="₪1,600" aria-label="העתקת עוגיות קנאביס 350MG — 50 עוגיות — ₪1,600"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg><span class="w">50 עוגיות</span><span class="p">₪1,600</span></button>
+                        <button class="price-chip" type="button" data-product="עוגיות קנאביס 350MG" data-weight="5 עוגיות" data-price="₪400" aria-label="העתקת עוגיות קנאביס 350MG — 5 עוגיות — ₪400"><span class="w">5 עוגיות</span><span class="p">₪400</span><span class="copy-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg>העתק</span></button>
+                        <button class="price-chip" type="button" data-product="עוגיות קנאביס 350MG" data-weight="10 עוגיות" data-price="₪500" aria-label="העתקת עוגיות קנאביס 350MG — 10 עוגיות — ₪500"><span class="w">10 עוגיות</span><span class="p">₪500</span><span class="copy-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg>העתק</span></button>
+                        <button class="price-chip" type="button" data-product="עוגיות קנאביס 350MG" data-weight="20 עוגיות" data-price="₪850" aria-label="העתקת עוגיות קנאביס 350MG — 20 עוגיות — ₪850"><span class="w">20 עוגיות</span><span class="p">₪850</span><span class="copy-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg>העתק</span></button>
+                        <button class="price-chip" type="button" data-product="עוגיות קנאביס 350MG" data-weight="50 עוגיות" data-price="₪1,650" aria-label="העתקת עוגיות קנאביס 350MG — 50 עוגיות — ₪1,650"><span class="w">50 עוגיות</span><span class="p">₪1,650</span><span class="copy-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg>העתק</span></button>
                     </div>
                 </article>
             </div>
@@ -810,7 +826,7 @@
                         <p class="product-meta">50 גרם תפזורת · 2 עוגיות · 10 ג׳וינטים · אריזה</p>
                     </div>
                     <div class="product-prices">
-                        <button class="price-chip" type="button" data-product="מארז VICE SILKY" data-weight="מארז מלא" data-price="₪399" aria-label="העתקת מארז VICE SILKY — מארז מלא — ₪399"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg><span class="w">מארז מלא</span><span class="p">₪399</span></button>
+                        <button class="price-chip" type="button" data-product="מארז VICE SILKY" data-weight="מארז מלא" data-price="₪449" aria-label="העתקת מארז VICE SILKY — מארז מלא — ₪449"><span class="w">מארז מלא</span><span class="p">₪449</span><span class="copy-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg>העתק</span></button>
                     </div>
                 </article>
             </div>
@@ -825,9 +841,9 @@
                 <h2 id="delivery-title">משלוחים</h2>
             </div>
             <div class="delivery-facts">
-                <div><b>30–90</b><span>דקות ברוב האזורים</span></div>
-                <div><b>₪50</b><span>דמי משלוח</span></div>
-                <div><b>חינם</b><span>אילת · 30–60 דק'</span></div>
+                <div><b>חינם</b><span>בכל אזורי האספקה</span></div>
+                <div><b>עד באר שבע</b><span>אזור אספקה</span></div>
+                <div><b>אילת</b><span>בנפרד · 30–60 דק'</span></div>
             </div>
             <div class="areas" aria-label="אזורי משלוח">
                 <span class="area">תל אביב</span>
@@ -835,9 +851,10 @@
                 <span class="area">ירושלים והסביבה</span>
                 <span class="area">חיפה והקריות</span>
                 <span class="area">צפון</span>
-                <span class="area">דרום</span>
+                <span class="area">דרום עד באר שבע</span>
                 <span class="area">אילת</span>
             </div>
+            <p class="delivery-note">משלוח חינם בכל אזורי האספקה. מתחת לבאר שבע — רק אילת.</p>
         </div>
     </section>
 </main>
@@ -847,7 +864,7 @@
         <div>
             <div class="footer-brand">BLACK LABEL<small>PRICE LIST · 2026</small></div>
         </div>
-        <p class="footer-note">המחירים והמלאי משתנים מעת לעת. המחירון עודכן ב־13.12.2026. דמי המשלוח אינם כלולים במחירון. 21+.</p>
+        <p class="footer-note">המחירים והמלאי משתנים מעת לעת. המחירון עודכן ב־13.12.2026. משלוח חינם בכל אזורי האספקה. 21+.</p>
         <div class="footer-meta">
             <div><a href="#top">חזרה למעלה ↑</a></div>
         </div>
