@@ -261,20 +261,44 @@
     .product-list { border-top: 0; }
     .product-row {
         display: grid;
-        grid-template-columns: 104px minmax(0, 1fr);
+        grid-template-columns: 168px minmax(0, 1fr);
         grid-template-rows: auto auto;
-        gap: 5px 18px; align-items: start;
-        padding: 16px 0; border-bottom: 1px solid var(--line);
+        gap: 8px 20px; align-items: start;
+        padding: 18px 0; border-bottom: 1px solid var(--line);
     }
     .product-thumb {
-        width: 104px; height: 104px;
+        position: relative;
+        width: 168px; height: 168px;
         grid-row: 1 / span 2;
         border: 1px solid var(--line); border-radius: 4px;
         overflow: hidden; background: #0B0F0B;
+        display: block; padding: 0; cursor: zoom-in;
+        font: inherit;
     }
-    .product-thumb img { width: 100%; height: 100%; object-fit: contain; padding: 8px; }
+    .product-thumb img { width: 100%; height: 100%; object-fit: contain; padding: 10px; transition: transform 0.4s ease; }
+    .product-thumb:hover img { transform: scale(1.04); }
+    .product-thumb:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
     .product-thumb--light { background: #E9E3D5; }
     .product-thumb--photo img { object-fit: cover; padding: 0; }
+    .media-badge {
+        position: absolute; bottom: 7px; left: 7px; z-index: 2;
+        display: inline-flex; align-items: center; gap: 4px;
+        background: rgba(18, 59, 42, 0.9); color: var(--lime);
+        font-size: 0.55rem; font-weight: 800; letter-spacing: 0.04em;
+        padding: 4px 6px; border-radius: 2px; pointer-events: none;
+    }
+    .play-badge {
+        position: absolute; inset: 0; z-index: 1;
+        display: grid; place-items: center; pointer-events: none;
+    }
+    .play-badge span {
+        width: 38px; height: 38px; border-radius: 50%;
+        background: rgba(18, 59, 42, 0.86);
+        border: 1px solid rgba(221, 242, 71, 0.65);
+        display: grid; place-items: center;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    }
+    .play-badge svg { width: 16px; height: 16px; fill: var(--lime); margin-right: 2px; }
     .product-main { min-width: 0; grid-column: 2; grid-row: 1; }
     .product-titleline { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .product-name { font-size: 1.32rem; font-weight: 900; letter-spacing: -0.035em; line-height: 1.15; }
@@ -289,6 +313,7 @@
         display: flex; flex-wrap: wrap; gap: 7px;
         align-items: center; justify-content: flex-start;
         grid-column: 2; grid-row: 2; margin-top: 3px;
+        width: 100%; direction: rtl;
     }
     .price-chip {
         display: inline-flex; align-items: center; gap: 6px;
@@ -377,13 +402,61 @@
     }
     .toast.show { transform: translate(-50%, 0); }
 
+    /* ── product media viewer ── */
+    .media-modal {
+        position: fixed; inset: 0; z-index: 300;
+        display: flex; align-items: center; justify-content: center;
+        padding: 24px;
+        background: rgba(7, 11, 8, 0.92);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        opacity: 0; pointer-events: none;
+        transition: opacity 0.2s ease;
+    }
+    .media-modal.open { opacity: 1; pointer-events: auto; }
+    .media-modal-card {
+        width: min(92vw, 560px);
+        max-height: 92vh;
+        display: flex; flex-direction: column;
+        align-items: center; gap: 12px;
+        position: relative;
+    }
+    .media-kicker {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 0.58rem; font-weight: 600; letter-spacing: 0.2em;
+        text-transform: uppercase; color: var(--lime);
+    }
+    .media-stage {
+        width: 100%; max-height: 78vh;
+        display: grid; place-items: center;
+    }
+    .media-stage video, .media-stage img {
+        max-width: 100%; max-height: 78vh;
+        width: auto; height: auto;
+        border-radius: 4px; border: 1px solid rgba(255, 255, 255, 0.16);
+        background: #000; display: block;
+    }
+    .media-title {
+        color: var(--white); font-size: 1rem; font-weight: 800;
+        text-align: center; line-height: 1.4;
+    }
+    .media-close {
+        position: fixed; top: 18px; left: 18px; z-index: 2;
+        width: 40px; height: 40px; border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        background: rgba(18, 59, 42, 0.85); color: var(--lime);
+        font-size: 1.4rem; line-height: 1; cursor: pointer;
+    }
+    .media-close:hover { background: var(--lime); color: var(--green); }
+    body.modal-open { overflow: hidden; }
+
     /* ── responsive ── */
     @media (max-width: 1080px) {
         .hero-panel { padding: 52px 40px 44px; }
         .hero-grid { min-height: 540px; }
         .hero-visual { padding: 30px; }
-        .product-row { grid-template-columns: 96px minmax(0, 1fr); gap: 5px 14px; }
-        .product-thumb { width: 96px; height: 96px; }
+        .product-row { grid-template-columns: 144px minmax(0, 1fr); gap: 6px 16px; }
+        .product-thumb { width: 144px; height: 144px; }
     }
     @media (max-width: 860px) {
         .wrap { padding: 0 24px; }
@@ -393,14 +466,16 @@
         .hero-visual { min-height: 380px; padding: 24px; }
         .hero-main { width: min(58%, 285px); }
         .hero-caption { display: none; }
+        .product-row { grid-template-columns: 136px minmax(0, 1fr); gap: 6px 16px; }
+        .product-thumb { width: 136px; height: 136px; }
         .delivery-inner { grid-template-columns: 1fr; gap: 16px; padding: 26px 0; }
         .delivery-facts { gap: 18px 24px; }
         .delivery-title h2 { font-size: 1.3rem; }
         .footer-meta { text-align: right; }
     }
     @media (max-width: 720px) {
-        .product-row { grid-template-columns: 76px 1fr; grid-template-rows: auto auto; gap: 9px 14px; padding: 14px 0; }
-        .product-thumb { width: 76px; height: 76px; grid-row: auto; }
+        .product-row { grid-template-columns: 132px 1fr; grid-template-rows: auto auto; gap: 9px 14px; padding: 14px 0; }
+        .product-thumb { width: 132px; height: 132px; grid-row: auto; }
         .product-main { grid-column: 2; grid-row: 1; }
         .product-prices { grid-column: 1 / -1; grid-row: 2; margin-top: 0; }
         .product-name { font-size: 1.12rem; }
@@ -433,6 +508,19 @@
         .hero-main { width: min(60%, 225px); }
         .hero-tag { top: 7%; left: 5%; font-size: 0.68rem; padding: 6px 9px; }
         .hero-stamp { width: 62px; height: 62px; font-size: 0.52rem; right: 5%; bottom: 7%; }
+        .product-thumb { width: 124px; height: 124px; }
+        .product-row { grid-template-columns: 124px 1fr; gap: 8px 12px; }
+        .media-badge { font-size: 0.5rem; padding: 3px 5px; }
+        .play-badge span { width: 32px; height: 32px; }
+        .product-name { font-size: 1.02rem; }
+        .product-meta { font-size: 0.65rem; }
+        .price-chip { padding: 6px 8px; gap: 5px; }
+        .price-chip .w { font-size: 0.62rem; }
+        .price-chip .p { font-size: 0.7rem; }
+        .price-chip .copy-label { font-size: 0.6rem; padding-right: 6px; }
+        .media-modal { padding: 12px; }
+        .media-close { top: 10px; left: 10px; width: 36px; height: 36px; }
+        .media-stage video, .media-stage img { max-height: 73vh; }
         .ticker-inner { gap: 9px; padding: 9px 0; font-size: 0.63rem; }
         .ticker-inner i { font-size: 0.5rem; }
         .hint-inner { font-size: 0.68rem; padding: 10px 0; gap: 8px; }
@@ -448,6 +536,24 @@
         .footer-inner { flex-direction: column; align-items: flex-start; gap: 14px; }
         .footer-note { max-width: none; }
         .footer-meta { text-align: right; }
+    }
+    @media (max-width: 380px) {
+        .wrap { padding: 0 14px; }
+        .updated { display: none; }
+        .brand-name { font-size: 0.76rem; }
+        .hero-panel { padding: 32px 16px 26px; }
+        .hero h1 { font-size: 2.9rem; }
+        .hero-lead { font-size: 0.88rem; }
+        .hero-stats dt { font-size: 1.1rem; }
+        .hero-stats dd { font-size: 0.55rem; }
+        .product-row { grid-template-columns: 108px 1fr; gap: 7px 10px; }
+        .product-thumb { width: 108px; height: 108px; }
+        .product-name { font-size: 0.94rem; }
+        .product-meta { font-size: 0.62rem; }
+        .section-head h2 { font-size: 1.75rem; }
+        .delivery-facts { gap: 12px 16px; }
+        .area { font-size: 0.58rem; padding: 4px 7px; }
+        .footer-brand { font-size: 0.85rem; }
     }
     @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
@@ -520,7 +626,7 @@
     <div class="hint">
         <div class="wrap hint-inner">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V4h11"/></svg>
-            <span>לוחצים על <b>העתק</b> ליד כל מחיר — <b>שם המוצר, הכמות והמחיר</b> מועתקים ללוח.</span>
+            <span>לוחצים על התמונה לוידאו / הגדלה, ועל <b>העתק</b> — <b>שם המוצר, הכמות והמחיר</b> מועתקים ללוח.</span>
         </div>
     </div>
 
@@ -536,9 +642,10 @@
             <div class="product-list">
 
                 <article class="product-row" data-name="מס 15 חממה">
-                    <div class="product-thumb product-thumb--photo">
+                    <button class="product-thumb product-thumb--photo" type="button" data-media data-name="מס 15 חממה" data-image="assets/no15-greenhouse.webp" data-video="" aria-label="צפייה: מס 15 חממה">
                         <img src="assets/no15-greenhouse.webp" alt="מס 15 חממה">
-                    </div>
+                        <span class="media-badge">הגדלה</span>
+                    </button>
                     <div class="product-main">
                         <div class="product-titleline">
                             <h3 class="product-name">מס 15 חממה</h3>
@@ -556,9 +663,11 @@
                 </article>
 
                 <article class="product-row" data-name="Screamberry 26">
-                    <div class="product-thumb">
+                    <button class="product-thumb" type="button" data-media data-name="Screamberry 26" data-image="assets/screamberry.webp" data-video="assets/videos/screamberry-26.mp4" aria-label="צפייה: Screamberry 26">
                         <img src="assets/screamberry.webp" alt="Screamberry 26">
-                    </div>
+                        <span class="play-badge" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
+                        <span class="media-badge">וידאו</span>
+                    </button>
                     <div class="product-main">
                         <div class="product-titleline">
                             <h3 class="product-name">Screamberry 26</h3>
@@ -574,9 +683,11 @@
                 </article>
 
                 <article class="product-row" data-name="Zkittelz 21">
-                    <div class="product-thumb">
+                    <button class="product-thumb" type="button" data-media data-name="Zkittelz 21" data-image="assets/zkittelz.webp" data-video="assets/videos/zkittelz-21.mp4" aria-label="צפייה: Zkittelz 21">
                         <img src="assets/zkittelz.webp" alt="Zkittelz 21">
-                    </div>
+                        <span class="play-badge" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
+                        <span class="media-badge">וידאו</span>
+                    </button>
                     <div class="product-main">
                         <div class="product-titleline">
                             <h3 class="product-name">Zkittelz 21</h3>
@@ -593,9 +704,11 @@
                 </article>
 
                 <article class="product-row" data-name="GMO 12">
-                    <div class="product-thumb">
+                    <button class="product-thumb" type="button" data-media data-name="GMO 12" data-image="assets/gmo.webp" data-video="assets/videos/gmo-12.mp4" aria-label="צפייה: GMO 12">
                         <img src="assets/gmo.webp" alt="GMO 12">
-                    </div>
+                        <span class="play-badge" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
+                        <span class="media-badge">וידאו</span>
+                    </button>
                     <div class="product-main">
                         <div class="product-titleline">
                             <h3 class="product-name">GMO 12</h3>
@@ -612,9 +725,11 @@
                 </article>
 
                 <article class="product-row" data-name="Gorilla 13">
-                    <div class="product-thumb">
+                    <button class="product-thumb" type="button" data-media data-name="Gorilla 13" data-image="assets/gorilla.webp" data-video="assets/videos/gorilla-13.mp4" aria-label="צפייה: Gorilla 13">
                         <img src="assets/gorilla.webp" alt="Gorilla 13">
-                    </div>
+                        <span class="play-badge" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
+                        <span class="media-badge">וידאו</span>
+                    </button>
                     <div class="product-main">
                         <div class="product-titleline">
                             <h3 class="product-name">Gorilla 13</h3>
@@ -644,9 +759,10 @@
             <div class="product-list">
 
                 <article class="product-row" data-name="רפואי סילבר">
-                    <div class="product-thumb product-thumb--light">
+                    <button class="product-thumb product-thumb--light" type="button" data-media data-name="רפואי סילבר" data-image="assets/silver.webp" data-video="" aria-label="צפייה: רפואי סילבר">
                         <img src="assets/silver.webp" alt="רפואי סילבר">
-                    </div>
+                        <span class="media-badge">הגדלה</span>
+                    </button>
                     <div class="product-main">
                         <div class="product-titleline">
                             <h3 class="product-name">רפואי סילבר</h3>
@@ -663,9 +779,10 @@
                 </article>
 
                 <article class="product-row" data-name="רפואי גולד">
-                    <div class="product-thumb product-thumb--light">
+                    <button class="product-thumb product-thumb--light" type="button" data-media data-name="רפואי גולד" data-image="assets/gold.webp" data-video="" aria-label="צפייה: רפואי גולד">
                         <img src="assets/gold.webp" alt="רפואי גולד">
-                    </div>
+                        <span class="media-badge">הגדלה</span>
+                    </button>
                     <div class="product-main">
                         <div class="product-titleline">
                             <h3 class="product-name">רפואי גולד</h3>
@@ -697,9 +814,11 @@
             </div>
             <div class="product-list">
                 <article class="product-row" data-name="חשיש לבנוני">
-                    <div class="product-thumb product-thumb--photo">
+                    <button class="product-thumb product-thumb--photo" type="button" data-media data-name="חשיש לבנוני" data-image="assets/hash.webp" data-video="assets/videos/lebanese-hash.mp4" aria-label="צפייה: חשיש לבנוני">
                         <img src="assets/hash.webp" alt="חשיש לבנוני">
-                    </div>
+                        <span class="play-badge" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
+                        <span class="media-badge">וידאו</span>
+                    </button>
                     <div class="product-main">
                         <div class="product-titleline">
                             <h3 class="product-name">חשיש לבנוני</h3>
@@ -729,9 +848,11 @@
             <div class="product-list">
 
                 <article class="product-row" data-name="מון רוקס">
-                    <div class="product-thumb">
+                    <button class="product-thumb" type="button" data-media data-name="מון רוקס" data-image="assets/moon.webp" data-video="assets/videos/moon-rocks.mp4" aria-label="צפייה: מון רוקס">
                         <img src="assets/moon.webp" alt="מון רוקס">
-                    </div>
+                        <span class="play-badge" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
+                        <span class="media-badge">וידאו</span>
+                    </button>
                     <div class="product-main">
                         <div class="product-titleline">
                             <h3 class="product-name">מון רוקס</h3>
@@ -750,9 +871,10 @@
                 </article>
 
                 <article class="product-row" data-name="וויפים קנאביס">
-                    <div class="product-thumb product-thumb--photo">
+                    <button class="product-thumb product-thumb--photo" type="button" data-media data-name="וויפים קנאביס" data-image="assets/vapes.webp" data-video="" aria-label="צפייה: וויפים קנאביס">
                         <img src="assets/vapes.webp" alt="וויפים קנאביס">
-                    </div>
+                        <span class="media-badge">הגדלה</span>
+                    </button>
                     <div class="product-main">
                         <div class="product-titleline">
                             <h3 class="product-name">וויפים קנאביס</h3>
@@ -782,9 +904,11 @@
             </div>
             <div class="product-list">
                 <article class="product-row" data-name="עוגיות קנאביס 350MG">
-                    <div class="product-thumb product-thumb--photo">
+                    <button class="product-thumb product-thumb--photo" type="button" data-media data-name="עוגיות קנאביס 350MG" data-image="assets/cookies.webp" data-video="assets/videos/cookies-350.mp4" aria-label="צפייה: עוגיות קנאביס 350MG">
                         <img src="assets/cookies.webp" alt="עוגיות קנאביס 350MG">
-                    </div>
+                        <span class="play-badge" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
+                        <span class="media-badge">וידאו</span>
+                    </button>
                     <div class="product-main">
                         <div class="product-titleline">
                             <h3 class="product-name">עוגיות קנאביס 350MG</h3>
@@ -815,9 +939,11 @@
             </div>
             <div class="product-list">
                 <article class="product-row" data-name="מארז VICE SILKY">
-                    <div class="product-thumb product-thumb--photo">
+                    <button class="product-thumb product-thumb--photo" type="button" data-media data-name="מארז VICE SILKY" data-image="assets/box.webp" data-video="assets/videos/vice-silky.mp4" aria-label="צפייה: מארז VICE SILKY">
                         <img src="assets/box.webp" alt="מארז VICE SILKY">
-                    </div>
+                        <span class="play-badge" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
+                        <span class="media-badge">וידאו</span>
+                    </button>
                     <div class="product-main">
                         <div class="product-titleline">
                             <h3 class="product-name">מארז VICE SILKY</h3>
@@ -871,6 +997,15 @@
     </div>
 </footer>
 
+<div class="media-modal" id="mediaModal" role="dialog" aria-modal="true" aria-labelledby="mediaTitle" aria-hidden="true">
+    <button class="media-close" id="mediaClose" type="button" aria-label="סגירה">×</button>
+    <div class="media-modal-card">
+        <span class="media-kicker">BLACK LABEL / PRODUCT VIEW</span>
+        <div class="media-stage" id="mediaStage"></div>
+        <p class="media-title" id="mediaTitle"></p>
+    </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -921,6 +1056,70 @@
                 chip.classList.add('copied');
                 setTimeout(function () { chip.classList.remove('copied'); }, 900);
             });
+        });
+
+        // product media viewer: video if available, otherwise a large image
+        var mediaModal = document.getElementById('mediaModal');
+        var mediaStage = document.getElementById('mediaStage');
+        var mediaTitle = document.getElementById('mediaTitle');
+        var mediaClose = document.getElementById('mediaClose');
+        var mediaLastFocus = null;
+
+        function closeMedia() {
+            if (!mediaModal.classList.contains('open')) return;
+            mediaModal.classList.remove('open');
+            mediaModal.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('modal-open');
+            var video = mediaStage.querySelector('video');
+            if (video) {
+                video.pause();
+                video.removeAttribute('src');
+                video.load();
+            }
+            mediaStage.innerHTML = '';
+            if (mediaLastFocus) mediaLastFocus.focus();
+        }
+
+        function openMedia(button) {
+            var name = button.getAttribute('data-name') || '';
+            var image = button.getAttribute('data-image') || '';
+            var videoSrc = button.getAttribute('data-video') || '';
+            mediaStage.innerHTML = '';
+            if (videoSrc) {
+                var video = document.createElement('video');
+                video.src = videoSrc;
+                video.poster = image;
+                video.controls = true;
+                video.autoplay = true;
+                video.muted = true;
+                video.loop = true;
+                video.setAttribute('playsinline', '');
+                mediaStage.appendChild(video);
+                var playPromise = video.play();
+                if (playPromise && playPromise.catch) playPromise.catch(function () {});
+            } else {
+                var img = document.createElement('img');
+                img.src = image;
+                img.alt = name;
+                mediaStage.appendChild(img);
+            }
+            mediaTitle.textContent = name;
+            mediaLastFocus = document.activeElement;
+            mediaModal.classList.add('open');
+            mediaModal.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('modal-open');
+            mediaClose.focus();
+        }
+
+        document.querySelectorAll('[data-media]').forEach(function (button) {
+            button.addEventListener('click', function () { openMedia(button); });
+        });
+        mediaClose.addEventListener('click', closeMedia);
+        mediaModal.addEventListener('click', function (event) {
+            if (event.target === mediaModal) closeMedia();
+        });
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && mediaModal.classList.contains('open')) closeMedia();
         });
 
         // active nav link
