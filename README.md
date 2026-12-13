@@ -2,10 +2,9 @@
 
 Static price menu for BLACK LABEL. Updated 13.12.2026.
 
-- 11 products, 36 prices
-- Click any price to copy it; click “העתקת המוצר” to copy a product’s full price list
-- “העתקת המחירון” copies the whole menu
-- “הדפסה / PDF” produces a clean text-only price list
-- No contact links, no cart, no forms
+- 12 products, 41 prices
+- Every price has its own copy button: it copies the exact product name, weight and price
+- No print/PDF, no “copy all”, no contact links, no cart, no forms
+- Compact product list — no endless scrolling
 
 Live: https://ezzp024.github.io/black-label/
