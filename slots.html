@@ -299,13 +299,7 @@
     }
     .p-qty { font-size: 0.86rem; font-weight: 800; margin-top: 2px; }
     .p-price { font-family: 'Space Grotesk', sans-serif; font-size: 2rem; font-weight: 700; letter-spacing: -0.04em; line-height: 1.1; margin-top: 4px; color: var(--ink); }
-    .p-note { font-size: 0.66rem; color: var(--muted); margin: 2px 0 12px; }
-    .p-copy {
-        width: 100%; border: 1px solid var(--green); border-radius: 3px; background: transparent;
-        color: var(--green); font: inherit; font-size: 0.7rem; font-weight: 800; padding: 9px 8px;
-        cursor: pointer; transition: background 0.18s ease, color 0.18s ease;
-    }
-    .p-copy:hover { background: var(--green); color: var(--lime); }
+    .p-note { font-size: 0.66rem; color: var(--muted); margin: 2px 0 0; }
     .buy-note { font-size: 0.68rem; color: var(--muted); line-height: 1.7; margin-top: 16px; }
 
     .how { border-bottom: 1px solid var(--line); background: var(--card); }
@@ -655,18 +649,6 @@
 
     function saveTickets() { try { localStorage.setItem(TICKETS_KEY, String(tickets)); } catch (e) {} }
     function saveUsed() { try { localStorage.setItem(USED_KEY, JSON.stringify(usedCodes)); } catch (e) {} }
-
-    function fallbackCopy(text) {
-        const ta = document.createElement('textarea');
-        ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
-        document.body.appendChild(ta); ta.select();
-        try { document.execCommand('copy'); } catch (e) {}
-        document.body.removeChild(ta);
-    }
-    function copyText(text) {
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(function () { fallbackCopy(text); });
-        else fallbackCopy(text);
-    }
 
     const slotsBtn = document.getElementById('slotsBtn');
     const slotsResult = document.getElementById('slotsResult');
