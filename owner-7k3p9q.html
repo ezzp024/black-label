@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#123B2A">
-<title>BLACK LABEL — בדיקת קוד זכייה</title>
+<title>BLACK LABEL — כניסת מנהל</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='4' fill='%23123B2A'/%3E%3Ctext x='32' y='46' font-family='Arial,sans-serif' font-size='26' font-weight='800' text-anchor='middle' fill='%23DDF247'%3EBL%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,6 +17,7 @@
         --lime: #DDF247; --orange: #C24A18; --white: #FFFDF7;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
     body {
         background: var(--paper); color: var(--ink); font-family: 'Heebo', 'Segoe UI', sans-serif;
         min-height: 100vh; display: flex; flex-direction: column; align-items: center;
@@ -39,11 +40,27 @@
         font-weight: 600; letter-spacing: 0.04em; text-align: center; direction: ltr; text-transform: uppercase;
     }
     input:focus { outline: 2px solid var(--lime); outline-offset: 1px; border-color: var(--green); }
+    #pinInput { text-transform: none; letter-spacing: 0.25em; }
     button[type="submit"] {
         padding: 12px 16px; border: 0; border-radius: 3px; background: var(--green); color: var(--white);
         font: inherit; font-size: 0.78rem; font-weight: 800; cursor: pointer; white-space: nowrap;
     }
     button[type="submit"]:hover { background: var(--green-2); }
+    .lock-msg { min-height: 22px; margin-top: 10px; font-size: 0.74rem; font-weight: 700; color: var(--orange); }
+    .lock { text-align: center; }
+    .lock .overline { display: block; }
+    .lock input { letter-spacing: 0.3em; font-size: 1.1rem; }
+    .lock-icon {
+        width: 52px; height: 52px; margin: 0 auto 10px; border-radius: 50%;
+        background: var(--green); color: var(--lime); display: grid; place-items: center;
+    }
+    .lock-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+    .panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .lock-btn {
+        flex-shrink: 0; padding: 7px 11px; border: 1px solid var(--line-strong); border-radius: 3px;
+        background: transparent; color: var(--muted); font: inherit; font-size: 0.68rem; font-weight: 700; cursor: pointer;
+    }
+    .lock-btn:hover { border-color: var(--green); color: var(--green); }
     .result { margin-top: 16px; }
     .box { border-radius: 4px; padding: 14px 16px; border: 1px solid var(--line); background: var(--inner); font-size: 0.8rem; line-height: 1.6; }
     .box.ok { border-color: var(--green); background: #F4F8DC; }
@@ -51,7 +68,7 @@
     .box.used { border-color: var(--orange); background: #FBF0EA; }
     .box .label { display: block; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 2px; }
     .box .prize { font-size: 1.25rem; font-weight: 900; color: var(--green); margin-bottom: 6px; }
-    .box .code { font-family: 'Space Grotesk', monospace; font-size: 0.86rem; font-weight: 700; letter-spacing: 0.04em; direction: ltr; unicode-bidi: embed; display: inline-block; color: var(--ink); }
+    .box .code { font-family: 'Space Grotesk', monospace; font-size: 0.86rem; font-weight: 700; letter-spacing: 0.04em; direction: ltr; unicode-bidi: embed; display: inline-block; color: var(--ink); overflow-wrap: anywhere; }
     .box .meta { font-size: 0.72rem; color: var(--muted); margin-top: 4px; }
     .redeem {
         margin-top: 12px; width: 100%; padding: 12px 16px; border: 0; border-radius: 3px;
@@ -72,13 +89,34 @@
     <div class="top">
         <a class="brand" href="index.html">
             <span class="brand-mark">BL</span>
-            <span class="brand-name">BLACK LABEL<small>WIN CHECK · 2026</small></span>
+            <span class="brand-name">BLACK LABEL<small>PRIVATE ACCESS · 2026</small></span>
         </a>
         <span class="owner-tag">דף למוכר</span>
     </div>
-    <main class="card">
-        <span class="overline">BLACK LABEL / WIN VERIFY</span>
-        <h1>בדיקת קוד זכייה</h1>
+
+    <main class="card lock" id="lockView">
+        <div class="lock-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="1.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        </div>
+        <span class="overline">BLACK LABEL / OWNER ONLY</span>
+        <h1>כניסת מנהל</h1>
+        <p class="sub">הדף הזה מיועד למוכר בלבד. הזן קוד כניסה כדי לפתוח את בדיקת קודי הזכייה.</p>
+        <form id="unlockForm" autocomplete="off">
+            <input id="pinInput" type="password" inputmode="numeric" spellcheck="false" placeholder="קוד כניסה" aria-label="קוד כניסה">
+            <button type="submit">כניסה</button>
+        </form>
+        <p class="lock-msg" id="lockMsg" role="status" aria-live="polite"></p>
+        <p class="note">הדף אינו מקושר מהאתר או מהתפריט. אין לשתף את הקישור או את קוד הכניסה.</p>
+    </main>
+
+    <main class="card" id="panelView" hidden>
+        <div class="panel-head">
+            <div>
+                <span class="overline">BLACK LABEL / WIN VERIFY</span>
+                <h1>בדיקת קוד זכייה</h1>
+            </div>
+            <button class="lock-btn" id="lockBtn" type="button">נעילת הדף</button>
+        </div>
         <p class="sub">הזן כאן קוד זכייה מגלגל המזל. קוד תקין יוצג עם הפרס והתאריך; לאחר מימוש סמן אותו כמומש כדי שלא ניתן יהיה להשתמש בו שוב.</p>
         <form id="verifyForm" autocomplete="off">
             <input id="codeInput" type="text" spellcheck="false" placeholder="BLW-XXXX-XXXXXX-XXXXXX" aria-label="קוד זכייה">
@@ -93,10 +131,70 @@
 <script>
 (function () {
     'use strict';
-    var USED_KEY = 'bl_used_win_codes_v1';
-    var form = document.getElementById('verifyForm');
-    var input = document.getElementById('codeInput');
+
+    var PIN_HASH = '9e802d6605c81991c558c8b2ddf3bd286c3b2c8cf29692a9662ba8015dcde1d9';
+    var SESSION_KEY = 'bl_owner_unlocked_v1';
+    var lockView = document.getElementById('lockView');
+    var panelView = document.getElementById('panelView');
+    var unlockForm = document.getElementById('unlockForm');
+    var pinInput = document.getElementById('pinInput');
+    var lockMsg = document.getElementById('lockMsg');
+    var lockBtn = document.getElementById('lockBtn');
+    var codeInput = document.getElementById('codeInput');
+    var verifyForm = document.getElementById('verifyForm');
     var result = document.getElementById('result');
+
+    function sha256Hex(text) {
+        return crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(function (buf) {
+            return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+        });
+    }
+    function unlockedThisSession() {
+        try { return sessionStorage.getItem(SESSION_KEY) === '1'; } catch (e) { return false; }
+    }
+    function showPanel() {
+        lockView.hidden = true;
+        panelView.hidden = false;
+        try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (e) {}
+        lockMsg.textContent = '';
+        setTimeout(function () { codeInput.focus(); }, 60);
+    }
+    function showLock() {
+        panelView.hidden = true;
+        lockView.hidden = false;
+        try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
+        pinInput.value = '';
+        lockMsg.textContent = '';
+        result.innerHTML = '';
+        codeInput.value = '';
+        setTimeout(function () { pinInput.focus(); }, 60);
+    }
+
+    unlockForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var pin = pinInput.value.trim();
+        if (!pin) { lockMsg.textContent = 'הזן קוד כניסה.'; pinInput.focus(); return; }
+        if (!window.crypto || !crypto.subtle) { lockMsg.textContent = 'הדפדפן לא תומך בכניסה מאובטחת. נסה דפדפן אחר.'; return; }
+        try {
+            var hash = await sha256Hex(pin);
+            if (hash === PIN_HASH) {
+                showPanel();
+            } else {
+                lockMsg.textContent = 'קוד כניסה שגוי.';
+                pinInput.value = '';
+                pinInput.focus();
+            }
+        } catch (err) {
+            lockMsg.textContent = 'שגיאה בבדיקת הקוד. נסה שוב.';
+        }
+    });
+    lockBtn.addEventListener('click', showLock);
+
+    if (unlockedThisSession()) showPanel();
+    else setTimeout(function () { pinInput.focus(); }, 80);
+
+    // ── win-code verification (only reachable after unlock) ──
+    var USED_KEY = 'bl_used_win_codes_v1';
     var current = null;
 
     function loadUsed() {
@@ -126,11 +224,11 @@
             '<div class="meta">הונפק: ' + esc(res.date) + ' · מומש: ' + esc(fmt(ts)) + '</div></div>');
     }
 
-    form.addEventListener('submit', function (e) {
+    verifyForm.addEventListener('submit', function (e) {
         e.preventDefault();
         current = null;
-        var raw = input.value.trim();
-        if (!raw) { render('<div class="box bad">הזן קוד זכייה.</div>'); input.focus(); return; }
+        var raw = codeInput.value.trim();
+        if (!raw) { render('<div class="box bad">הזן קוד זכייה.</div>'); codeInput.focus(); return; }
         if (!window.BLWin) { render('<div class="box bad">שגיאה בטעינת מערכת הקודים. רענן את הדף.</div>'); return; }
         var res = window.BLWin.verify(raw);
         if (!res.ok) {
