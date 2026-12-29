@@ -557,7 +557,7 @@
                 <span class="section-count">כרטיס = ₪5</span>
                 <span class="section-en">BUY TICKETS</span>
             </div>
-            <p class="section-intro">כל כרטיס עולה ₪5 ומגיע עם קוד חד־פעמי לסיבוב אחד. בוחרים חבילה, מעתיקים הזמנה ומוסרים למוכר — אחרי התשלום מקבלים קודים ומטעינים אותם כאן.</p>
+            <p class="section-intro">כל כרטיס עולה ₪5 ומגיע עם קוד חד־פעמי לסיבוב אחד. הכרטיסים נמסרים על ידי BLACK LABEL; טוענים את הקוד כאן ומקבלים סיבוב. אין סליקה באתר.</p>
             <div class="buy-top">
                 <button class="btn" type="button" data-open-tickets>טעינת קוד כרטיס</button>
                 <span class="section-count">יתרה נוכחית: <b data-ticket-count>0</b> כרטיסים</span>
@@ -567,29 +567,25 @@
                     <span class="p-qty">כרטיס 1</span>
                     <span class="p-price">₪5</span>
                     <span class="p-note">סיבוב אחד</span>
-                    <button class="p-copy" type="button" data-order="BLACK LABEL — הזמנת כרטיסי סלוטים: כרטיס 1 — ₪5" data-order-label="העתקת הזמנה">העתקת הזמנה</button>
                 </div>
                 <div class="package hot">
                     <span class="hot-badge">הכי משתלם</span>
                     <span class="p-qty">5 כרטיסים</span>
                     <span class="p-price">₪25</span>
                     <span class="p-note">5 סיבובים</span>
-                    <button class="p-copy" type="button" data-order="BLACK LABEL — הזמנת כרטיסי סלוטים: 5 כרטיסים — ₪25" data-order-label="העתקת הזמנה">העתקת הזמנה</button>
                 </div>
                 <div class="package">
                     <span class="p-qty">10 כרטיסים</span>
                     <span class="p-price">₪50</span>
                     <span class="p-note">10 סיבובים</span>
-                    <button class="p-copy" type="button" data-order="BLACK LABEL — הזמנת כרטיסי סלוטים: 10 כרטיסים — ₪50" data-order-label="העתקת הזמנה">העתקת הזמנה</button>
                 </div>
                 <div class="package">
                     <span class="p-qty">20 כרטיסים</span>
                     <span class="p-price">₪100</span>
                     <span class="p-note">20 סיבובים</span>
-                    <button class="p-copy" type="button" data-order="BLACK LABEL — הזמנת כרטיסי סלוטים: 20 כרטיסים — ₪100" data-order-label="העתקת הזמנה">העתקת הזמנה</button>
                 </div>
             </div>
-            <p class="buy-note">כל כרטיס שווה סיבוב אחד בסלוטים. הכרטיסים נשמרים בדפדפן הזה. אין לך קוד? כרטיסים נמכרים על ידי BLACK LABEL ב־₪5.</p>
+            <p class="buy-note">כל כרטיס שווה סיבוב אחד בסלוטים. הכרטיסים נשמרים בדפדפן הזה. אין סליקה באתר — הכרטיסים נמסרים על ידי BLACK LABEL עם קוד חד־פעמי.</p>
         </div>
     </section>
 
@@ -597,7 +593,7 @@
         <div class="wrap how-grid">
             <div class="how-item">
                 <span class="how-num">01</span>
-                <div><b>קונים כרטיס ב־₪5</b><p>כל כרטיס מגיע עם קוד חד־פעמי. אפשר לקנות חבילה של 5, 10 או 20 כרטיסים.</p></div>
+                <div><b>כרטיס ב־₪5</b><p>כל כרטיס מגיע עם קוד חד־פעמי. אפשר לקחת חבילה של 5, 10 או 20 כרטיסים.</p></div>
             </div>
             <div class="how-item">
                 <span class="how-num">02</span>
@@ -750,16 +746,6 @@
             setTicketMsg('לא הצלחתי לבדוק את הקוד. נסה שוב.', 'err');
         }
         ticketSubmit.disabled = false;
-    });
-
-    // order-copy buttons
-    document.querySelectorAll('[data-order]').forEach(function (btn) {
-        const label = btn.getAttribute('data-order-label') || 'העתקת הזמנה';
-        btn.addEventListener('click', function () {
-            copyText(btn.getAttribute('data-order') || '');
-            btn.textContent = 'הועתק ✓';
-            setTimeout(function () { btn.textContent = label; }, 1500);
-        });
     });
 
     // slots

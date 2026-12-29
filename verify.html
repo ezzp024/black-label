@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#123B2A">
+<title>BLACK LABEL — בדיקת קוד זכייה</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='4' fill='%23123B2A'/%3E%3Ctext x='32' y='46' font-family='Arial,sans-serif' font-size='26' font-weight='800' text-anchor='middle' fill='%23DDF247'%3EBL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --paper: #F1EDE3; --card: #FBF8F0; --inner: #F5F1E7; --ink: #10150F; --muted: #6D7266;
+        --line: #D8D2C2; --line-strong: #B9B3A2; --green: #123B2A; --green-2: #1B5038;
+        --lime: #DDF247; --orange: #C24A18; --white: #FFFDF7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+        background: var(--paper); color: var(--ink); font-family: 'Heebo', 'Segoe UI', sans-serif;
+        min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+        padding: 24px 16px 40px; line-height: 1.5;
+    }
+    .top { width: 100%; max-width: 560px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+    .brand-mark { width: 32px; height: 32px; border-radius: 2px; background: var(--green); color: var(--lime); display: grid; place-items: center; font-family: 'Space Grotesk', sans-serif; font-size: 0.72rem; font-weight: 700; }
+    .brand-name { font-size: 0.92rem; font-weight: 800; letter-spacing: 0.09em; line-height: 1.1; }
+    .brand-name small { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 0.55rem; font-weight: 600; letter-spacing: 0.16em; color: var(--muted); margin-top: 3px; }
+    .owner-tag { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.08em; color: var(--orange); border: 1px solid var(--orange); border-radius: 999px; padding: 5px 10px; }
+    .card { width: 100%; max-width: 560px; background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--green); border-radius: 5px; padding: 28px 26px 24px; box-shadow: 0 18px 50px rgba(18, 59, 42, 0.08); }
+    .overline { font-family: 'Space Grotesk', sans-serif; font-size: 0.6rem; font-weight: 600; letter-spacing: 0.2em; color: var(--orange); text-transform: uppercase; }
+    h1 { font-size: clamp(1.8rem, 5vw, 2.4rem); font-weight: 900; letter-spacing: -0.04em; line-height: 1.05; margin: 6px 0 8px; }
+    .sub { font-size: 0.78rem; color: var(--muted); line-height: 1.7; margin-bottom: 18px; }
+    form { display: flex; gap: 8px; }
+    input {
+        flex: 1; min-width: 0; padding: 12px 12px; border: 1px solid var(--line-strong); border-radius: 3px;
+        background: #fff; color: var(--ink); font-family: 'Space Grotesk', monospace; font-size: 0.92rem;
+        font-weight: 600; letter-spacing: 0.04em; text-align: center; direction: ltr; text-transform: uppercase;
+    }
+    input:focus { outline: 2px solid var(--lime); outline-offset: 1px; border-color: var(--green); }
+    button[type="submit"] {
+        padding: 12px 16px; border: 0; border-radius: 3px; background: var(--green); color: var(--white);
+        font: inherit; font-size: 0.78rem; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+    button[type="submit"]:hover { background: var(--green-2); }
+    .result { margin-top: 16px; }
+    .box { border-radius: 4px; padding: 14px 16px; border: 1px solid var(--line); background: var(--inner); font-size: 0.8rem; line-height: 1.6; }
+    .box.ok { border-color: var(--green); background: #F4F8DC; }
+    .box.bad { border-color: var(--orange); background: #FBF0EA; color: var(--ink); }
+    .box.used { border-color: var(--orange); background: #FBF0EA; }
+    .box .label { display: block; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 2px; }
+    .box .prize { font-size: 1.25rem; font-weight: 900; color: var(--green); margin-bottom: 6px; }
+    .box .code { font-family: 'Space Grotesk', monospace; font-size: 0.86rem; font-weight: 700; letter-spacing: 0.04em; direction: ltr; unicode-bidi: embed; display: inline-block; color: var(--ink); }
+    .box .meta { font-size: 0.72rem; color: var(--muted); margin-top: 4px; }
+    .redeem {
+        margin-top: 12px; width: 100%; padding: 12px 16px; border: 0; border-radius: 3px;
+        background: var(--lime); color: var(--ink); font: inherit; font-size: 0.82rem; font-weight: 800; cursor: pointer;
+    }
+    .redeem:hover { background: #C9E33A; }
+    .note { font-size: 0.66rem; color: var(--muted); line-height: 1.7; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .back { margin-top: 18px; font-size: 0.7rem; color: var(--muted); }
+    .back a { color: var(--green); font-weight: 700; text-decoration: none; }
+    @media (max-width: 480px) {
+        .card { padding: 22px 16px 18px; }
+        form { flex-direction: column; }
+        button[type="submit"] { width: 100%; }
+    }
+</style>
+</head>
+<body>
+    <div class="top">
+        <a class="brand" href="index.html">
+            <span class="brand-mark">BL</span>
+            <span class="brand-name">BLACK LABEL<small>WIN CHECK · 2026</small></span>
+        </a>
+        <span class="owner-tag">דף למוכר</span>
+    </div>
+    <main class="card">
+        <span class="overline">BLACK LABEL / WIN VERIFY</span>
+        <h1>בדיקת קוד זכייה</h1>
+        <p class="sub">הזן כאן קוד זכייה מגלגל המזל. קוד תקין יוצג עם הפרס והתאריך; לאחר מימוש סמן אותו כמומש כדי שלא ניתן יהיה להשתמש בו שוב.</p>
+        <form id="verifyForm" autocomplete="off">
+            <input id="codeInput" type="text" spellcheck="false" placeholder="BLW-XXXX-XXXXXX-XXXXXX" aria-label="קוד זכייה">
+            <button type="submit">בדוק קוד</button>
+        </form>
+        <div class="result" id="result" aria-live="polite"></div>
+        <p class="note">הקודים נוצרים באתר עם חתימה ייחודית לכל זכייה. הסימון "מומש" נשמר בדפדפן הזה — השתמש בדף הזה תמיד מאותו מכשיר. קוד שקודם לכן סומן כמומש לא יתקבל שוב.</p>
+        <p class="back"><a href="index.html">← חזרה לאתר</a></p>
+    </main>
+
+<script src="win-codes.js"></script>
+<script>
+(function () {
+    'use strict';
+    var USED_KEY = 'bl_used_win_codes_v1';
+    var form = document.getElementById('verifyForm');
+    var input = document.getElementById('codeInput');
+    var result = document.getElementById('result');
+    var current = null;
+
+    function loadUsed() {
+        try {
+            var raw = localStorage.getItem(USED_KEY);
+            var obj = raw ? JSON.parse(raw) : {};
+            return obj && typeof obj === 'object' ? obj : {};
+        } catch (e) { return {}; }
+    }
+    function saveUsed(obj) {
+        try { localStorage.setItem(USED_KEY, JSON.stringify(obj)); } catch (e) {}
+    }
+    function fmt(ts) {
+        try { return new Date(ts).toLocaleString('he-IL'); } catch (e) { return ''; }
+    }
+    function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+    }
+    function render(html) { result.innerHTML = html; }
+
+    function showUsed(res, ts) {
+        render('<div class="box used"><span class="label">קוד שכבר מומש</span>' +
+            '<div class="prize">' + esc(res.prize) + '</div>' +
+            '<span class="code">' + esc(res.code) + '</span>' +
+            '<div class="meta">הונפק: ' + esc(res.date) + ' · מומש: ' + esc(fmt(ts)) + '</div></div>');
+    }
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        current = null;
+        var raw = input.value.trim();
+        if (!raw) { render('<div class="box bad">הזן קוד זכייה.</div>'); input.focus(); return; }
+        if (!window.BLWin) { render('<div class="box bad">שגיאה בטעינת מערכת הקודים. רענן את הדף.</div>'); return; }
+        var res = window.BLWin.verify(raw);
+        if (!res.ok) {
+            render('<div class="box bad"><span class="label">קוד לא תקין</span>הקוד שהוזן אינו תקין או שאינו קוד זכייה של BLACK LABEL. בדוק שהקוד הוקלד במלואו.</div>');
+            return;
+        }
+        var used = loadUsed();
+        if (used[res.code]) {
+            showUsed(res, used[res.code]);
+            return;
+        }
+        current = res;
+        render('<div class="box ok"><span class="label">קוד תקין — טרם מומש</span>' +
+            '<div class="prize">' + esc(res.prize) + '</div>' +
+            '<span class="code">' + esc(res.code) + '</span>' +
+            '<div class="meta">הונפק: ' + esc(res.date) + '</div>' +
+            '<button class="redeem" id="redeemBtn" type="button">אשר וסמן כמומש</button></div>');
+        var btn = document.getElementById('redeemBtn');
+        if (btn) {
+            btn.addEventListener('click', function () {
+                if (!current) return;
+                var u = loadUsed();
+                if (u[current.code]) { showUsed(current, u[current.code]); return; }
+                u[current.code] = Date.now();
+                saveUsed(u);
+                showUsed(current, u[current.code]);
+            });
+        }
+    });
+})();
+</script>
+</body>
+</html>
