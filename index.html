@@ -121,8 +121,6 @@
     }
     .nav-link:hover { color: var(--ink); }
     .nav-link.active { color: var(--ink); border-bottom-color: var(--lime); }
-    .nav-btn { background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer; font-family: inherit; }
-    .nav-btn:hover { border-bottom-color: var(--line-strong); }
 
     /* ── hero ── */
     .hero { border-bottom: 1px solid var(--line); }
@@ -439,103 +437,6 @@
     .media-close:hover { background: var(--lime); color: var(--green); }
     body.modal-open { overflow: hidden; }
 
-    /* ── lucky wheel popup ── */
-    .lucky-modal {
-        position: fixed; inset: 0; z-index: 400;
-        display: flex; align-items: center; justify-content: center;
-        padding: 20px; background: rgba(7, 11, 8, 0.92);
-        -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-        opacity: 0; pointer-events: none; transition: opacity 0.22s ease;
-    }
-    .lucky-modal.open { opacity: 1; pointer-events: auto; }
-    .lucky-card {
-        position: relative; width: min(94vw, 520px); max-height: 94vh; overflow-y: auto;
-        background: var(--card); color: var(--ink); border: 1px solid var(--line-strong);
-        border-radius: 6px; box-shadow: 0 30px 90px rgba(0, 0, 0, 0.45); text-align: center;
-    }
-    .lucky-head {
-        position: relative; background: var(--green); color: var(--white);
-        padding: 26px 24px 20px; border-radius: 5px 5px 0 0; overflow: hidden;
-    }
-    .lucky-head::before {
-        content: ""; position: absolute; inset: 0;
-        background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
-        background-size: 16px 16px; opacity: 0.6; pointer-events: none;
-    }
-    .lucky-head .overline { color: var(--lime); font-size: 0.58rem; position: relative; z-index: 1; }
-    .lucky-head h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); font-weight: 900; letter-spacing: -0.04em; margin: 4px 0; position: relative; z-index: 1; }
-    .lucky-head p { font-size: 0.76rem; color: rgba(255, 253, 247, 0.7); line-height: 1.6; position: relative; z-index: 1; }
-    .lucky-close {
-        position: absolute; top: 12px; left: 12px; z-index: 3;
-        width: 34px; height: 34px; border-radius: 50%;
-        border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(18, 59, 42, 0.7);
-        color: var(--lime); font-size: 1.15rem; line-height: 1; cursor: pointer;
-    }
-    .lucky-close:hover { background: var(--lime); color: var(--green); }
-    .lucky-body { padding: 20px 24px 22px; }
-    .lucky-wheel-wrap { position: relative; width: min(100%, 310px); aspect-ratio: 1; margin: 0 auto 14px; }
-    .lucky-svg-wrap { width: 100%; height: 100%; }
-    .lucky-svg-wrap svg {
-        width: 100%; height: 100%; display: block;
-        transition: transform 4.8s cubic-bezier(0.15, 0.7, 0.15, 1);
-        transform-origin: 50% 50%; filter: drop-shadow(0 10px 20px rgba(18, 59, 42, 0.15));
-    }
-    .lucky-pointer {
-        position: absolute; z-index: 4; top: -4px; left: 50%; transform: translateX(-50%);
-        width: 0; height: 0; border-left: 11px solid transparent; border-right: 11px solid transparent;
-        border-top: 22px solid var(--green); filter: drop-shadow(0 2px 0 var(--lime));
-    }
-    .lucky-hub {
-        position: absolute; z-index: 3; top: 50%; left: 50%; transform: translate(-50%, -50%);
-        width: 22%; aspect-ratio: 1; border-radius: 50%; background: var(--green); color: var(--lime);
-        border: 3px solid var(--lime); display: grid; place-items: center;
-        font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(0.7rem, 1.8vw, 0.9rem);
-        letter-spacing: 0.04em; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25); pointer-events: none;
-    }
-    .lucky-result {
-        min-height: 54px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
-        gap: 4px; background: var(--inner); border: 1px solid var(--line); border-radius: 4px;
-        padding: 9px 12px; font-size: 0.82rem; line-height: 1.5; color: var(--muted);
-    }
-    .lucky-result b { color: var(--ink); }
-    .lucky-result.win { background: #F4F8DC; border-color: var(--green); color: var(--ink); }
-    .lucky-win-code { display: block; width: 100%; margin-top: 5px; font-size: 0.7rem; font-weight: 700; color: var(--ink-2); }
-    .lucky-win-code b { font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; letter-spacing: 0.04em; color: var(--green); direction: ltr; unicode-bidi: embed; overflow-wrap: anywhere; }
-    .lucky-spin {
-        width: 100%; margin-top: 12px; padding: 13px 18px; border: 0; border-radius: 3px;
-        background: var(--lime); color: var(--ink); font: inherit; font-size: 0.86rem; font-weight: 800;
-        cursor: pointer; transition: background 0.18s ease, opacity 0.18s ease;
-    }
-    .lucky-spin:hover { background: var(--lime-2); }
-    .lucky-spin:disabled { opacity: 0.6; cursor: default; }
-    .lucky-copy {
-        display: none; width: 100%; margin-top: 8px; padding: 10px 14px;
-        border: 1px solid var(--green); border-radius: 3px; background: transparent;
-        color: var(--green); font: inherit; font-size: 0.76rem; font-weight: 800; cursor: pointer;
-    }
-    .lucky-copy.show { display: inline-flex; align-items: center; justify-content: center; }
-    .lucky-copy:hover { background: var(--green); color: var(--lime); }
-    .lucky-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 12px; }
-    .lucky-legend span {
-        font-size: 0.6rem; font-weight: 700; border: 1px solid var(--line);
-        border-radius: 999px; padding: 4px 8px; color: var(--ink-2); background: var(--card);
-    }
-    .lucky-legend .top { border-color: var(--green); color: var(--green); }
-    .lucky-note { font-size: 0.64rem; color: var(--muted); line-height: 1.65; margin-top: 12px; }
-    @media (max-width: 640px) {
-        .lucky-modal { padding: 12px; }
-        .lucky-head { padding: 22px 18px 16px; }
-        .lucky-head h2 { font-size: 1.9rem; }
-        .lucky-body { padding: 16px 16px 18px; }
-        .lucky-wheel-wrap { width: min(100%, 250px); }
-        .lucky-legend span { font-size: 0.56rem; padding: 3px 7px; }
-        .nav-btn { font-size: 0.73rem; }
-    }
-    @media (max-width: 380px) {
-        .lucky-wheel-wrap { width: min(100%, 230px); }
-        .lucky-spin { font-size: 0.78rem; }
-    }
-
     /* ── responsive ── */
     @media (max-width: 1080px) {
         .hero-panel { padding: 52px 40px 44px; }
@@ -669,7 +570,6 @@
             <a class="nav-link" href="#edible">אכיל</a>
             <a class="nav-link" href="#box">מארז</a>
             <a class="nav-link" href="#delivery">משלוח</a>
-            <button class="nav-link nav-btn" type="button" data-lucky-open>גלגל מזל</button>
             <a class="nav-link" href="slots.html">סלוטים</a>
         </div>
     </nav>
@@ -687,7 +587,6 @@
                     <a class="btn btn-lime" href="#flower">למחירון
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg>
                     </a>
-                    <button class="btn btn-outline" type="button" data-lucky-open>גלגל מזל</button>
                     <a class="btn btn-outline" href="slots.html">סלוטים</a>
                 </div>
                 <dl class="hero-stats">
@@ -1096,31 +995,6 @@
     </div>
 </div>
 
-<div class="lucky-modal" id="luckyModal" role="dialog" aria-modal="true" aria-labelledby="luckyTitle" aria-hidden="true">
-    <div class="lucky-card">
-        <div class="lucky-head">
-            <button class="lucky-close" id="luckyClose" type="button" aria-label="סגירה">×</button>
-            <span class="overline">BLACK LABEL / LUCKY WHEEL</span>
-            <h2 id="luckyTitle">גלגל המזל</h2>
-            <p>סיבוב חינם אחד ל־24 שעות. בלי כרטיס, בלי עלות.</p>
-        </div>
-        <div class="lucky-body">
-            <div class="lucky-wheel-wrap">
-                <div class="lucky-pointer" aria-hidden="true"></div>
-                <div class="lucky-svg-wrap" id="luckySvgWrap"></div>
-                <div class="lucky-hub" aria-hidden="true">BL</div>
-            </div>
-            <div class="lucky-result" id="luckyResult" role="status" aria-live="polite">טוען את הגלגל...</div>
-            <button class="lucky-spin" id="luckySpin" type="button">סובב את הגלגל — חינם</button>
-            <button class="lucky-copy" id="luckyCopy" type="button">העתקת הפרס</button>
-            <div class="lucky-legend" aria-hidden="true">
-                <span>כלום</span><span>₪15 הנחה</span><span>5 כרטיסים לסלוטים</span><span>חצי אצבע</span><span>ערכת עישון</span><span>₪50 הנחה</span><span class="top">5 שקיות רפואי · ג׳קפוט</span>
-            </div>
-            <p class="lucky-note">סיבוב אחד בכל 24 שעות לכל מכשיר. כרטיסי סלוטים נטענים אוטומטית ליתרה; פרסים אחרים — צלם מסך או העתק והראה בהזמנה.</p>
-        </div>
-    </div>
-</div>
-
 <script>
     (function () {
         'use strict';
@@ -1244,245 +1118,5 @@
     })();
 </script>
 
-<script src="win-codes.js"></script>
-<script>
-(function () {
-    'use strict';
-
-    var LOCK_KEY = 'bl_wheel_last_v1';
-    var SESSION_KEY = 'bl_wheel_popup_v1';
-    var LOCK_MS = 24 * 60 * 60 * 1000;
-    var ORDER = ['none', 'd15', 'slots5', 'half', 'kit', 'd50', 'med5'];
-    var PRIZES = {
-        none: { label: 'כלום', full: '', weight: 86.29, color: '#F3EFE4', alt: '#E5DFD0', ink: '#6D7266' },
-        d15: { label: '15₪', full: '₪15 הנחה', weight: 9.5, code: 'D15', color: '#DDF247', ink: '#123B2A' },
-        slots5: { label: '5 סלוטים', full: '5 כרטיסים לסלוטים', weight: 1.5, code: 'SLOT5', color: '#B7E3D6', ink: '#123B2A' },
-        half: { label: 'חצי אצבע', full: 'חצי אצבע (5 גרם)', weight: 1.3, code: 'HALF', color: '#F1B24A', ink: '#123B2A' },
-        kit: { label: 'ערכה', full: 'ערכת עישון', weight: 0.9, code: 'KIT', color: '#E58A3A', ink: '#123B2A' },
-        d50: { label: '50₪', full: '₪50 הנחה', weight: 0.5, code: 'D50', color: '#C24A18', ink: '#FFFDF7' },
-        med5: { label: '5 שקיות', full: '5 שקיות רפואי', weight: 0.01, code: 'MED5', color: '#123B2A', ink: '#DDF247' }
-    };
-    var SEGMENTS = ['none', 'none', 'd15', 'none', 'none', 'slots5', 'none', 'none', 'half', 'none', 'kit', 'none', 'none', 'd15', 'none', 'd50', 'none', 'none', 'med5', 'none'];
-    var WEIGHT_TOTAL = 0;
-    ORDER.forEach(function (k) { WEIGHT_TOTAL += PRIZES[k].weight; });
-
-    var modal = document.getElementById('luckyModal');
-    var svgWrap = document.getElementById('luckySvgWrap');
-    var resultEl = document.getElementById('luckyResult');
-    var spinBtn = document.getElementById('luckySpin');
-    var copyBtn = document.getElementById('luckyCopy');
-    var closeBtn = document.getElementById('luckyClose');
-    if (!modal || !svgWrap) return;
-
-    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var spinMs = reduceMotion ? 250 : 4800;
-    var svg = null, rotation = 0, busy = false, hasResult = false, lastPrizeText = '', copyTimer = null;
-
-    function getCookie(name) {
-        var parts = document.cookie ? document.cookie.split('; ') : [];
-        for (var i = 0; i < parts.length; i++) {
-            var kv = parts[i].split('=');
-            if (kv[0] === name) return decodeURIComponent(kv[1] || '');
-        }
-        return '';
-    }
-    function getLastSpin() {
-        var a = 0, b = 0;
-        try { a = Number(localStorage.getItem(LOCK_KEY) || 0) || 0; } catch (e) {}
-        b = Number(getCookie(LOCK_KEY) || 0) || 0;
-        return Math.max(a, b);
-    }
-    function setLastSpin(ts) {
-        try { localStorage.setItem(LOCK_KEY, String(ts)); } catch (e) {}
-        document.cookie = LOCK_KEY + '=' + ts + '; max-age=86400; path=/; SameSite=Lax';
-    }
-    function remaining() {
-        return Math.max(0, LOCK_MS - (Date.now() - getLastSpin()));
-    }
-    function fmt(ms) {
-        var total = Math.ceil(ms / 1000);
-        var h = Math.floor(total / 3600), m = Math.floor((total % 3600) / 60), s = total % 60;
-        return [h, m, s].map(function (n) { return String(n).padStart(2, '0'); }).join(':');
-    }
-    function polar(deg, radius) {
-        var rad = (deg - 90) * Math.PI / 180;
-        return { x: 200 + radius * Math.cos(rad), y: 200 + radius * Math.sin(rad) };
-    }
-    function buildWheel() {
-        var ns = 'http://www.w3.org/2000/svg';
-        var el = document.createElementNS(ns, 'svg');
-        el.setAttribute('viewBox', '0 0 400 400');
-        el.setAttribute('aria-hidden', 'true');
-        var step = 360 / SEGMENTS.length;
-        SEGMENTS.forEach(function (key, i) {
-            var p = PRIZES[key];
-            var color = key === 'none' ? (i % 2 === 0 ? p.color : p.alt) : p.color;
-            var start = i * step, end = (i + 1) * step;
-            var a = polar(start, 190), b = polar(end, 190);
-            var path = document.createElementNS(ns, 'path');
-            path.setAttribute('d', 'M 200 200 L ' + a.x.toFixed(2) + ' ' + a.y.toFixed(2) + ' A 190 190 0 0 1 ' + b.x.toFixed(2) + ' ' + b.y.toFixed(2) + ' Z');
-            path.setAttribute('fill', color);
-            path.setAttribute('stroke', '#FBF8F0');
-            path.setAttribute('stroke-width', '2');
-            el.appendChild(path);
-            var text = document.createElementNS(ns, 'text');
-            text.setAttribute('x', '200');
-            text.setAttribute('y', '64');
-            text.setAttribute('text-anchor', 'middle');
-            text.setAttribute('dominant-baseline', 'middle');
-            text.setAttribute('transform', 'rotate(' + (start + step / 2) + ' 200 200)');
-            text.setAttribute('fill', p.ink);
-            text.setAttribute('font-size', '12.5');
-            text.setAttribute('font-weight', '800');
-            text.setAttribute('font-family', 'Heebo, sans-serif');
-            text.textContent = p.label;
-            el.appendChild(text);
-        });
-        var ring = document.createElementNS(ns, 'circle');
-        ring.setAttribute('cx', '200'); ring.setAttribute('cy', '200'); ring.setAttribute('r', '191');
-        ring.setAttribute('fill', 'none'); ring.setAttribute('stroke', '#123B2A'); ring.setAttribute('stroke-width', '6');
-        el.appendChild(ring);
-        svgWrap.innerHTML = '';
-        svgWrap.appendChild(el);
-        svg = el;
-    }
-    function setResult(html, win) {
-        resultEl.innerHTML = html;
-        resultEl.classList.toggle('win', !!win);
-    }
-    function refreshLock() {
-        if (busy) return;
-        var rem = remaining();
-        if (rem > 0) {
-            spinBtn.disabled = true;
-            spinBtn.textContent = 'הגלגל נעול — נסה שוב בעוד ' + fmt(rem);
-            if (!hasResult) setResult('כבר סיבבת היום. הגלגל יתאפס בעוד <b>' + fmt(rem) + '</b>.', false);
-        } else {
-            spinBtn.disabled = false;
-            spinBtn.textContent = 'סובב את הגלגל — חינם';
-            if (!hasResult) setResult('סיבוב חינם אחד ל־24 שעות. לוחצים ומסובבים!', false);
-        }
-    }
-    function addSlotsTickets(n) {
-        try {
-            var cur = parseInt(localStorage.getItem('bl_tickets_v1') || '0', 10) || 0;
-            localStorage.setItem('bl_tickets_v1', String(cur + n));
-        } catch (e) {}
-    }
-    function pickPrizeKey() {
-        var r = Math.random() * WEIGHT_TOTAL, acc = 0;
-        for (var i = 0; i < ORDER.length; i++) {
-            acc += PRIZES[ORDER[i]].weight;
-            if (r < acc) return ORDER[i];
-        }
-        return 'none';
-    }
-    function spin() {
-        if (busy) return;
-        if (remaining() > 0) { refreshLock(); return; }
-        setLastSpin(Date.now());
-        busy = true;
-        hasResult = false;
-        spinBtn.disabled = true;
-        spinBtn.textContent = 'הגלגל מסתובב...';
-        copyBtn.classList.remove('show');
-        lastPrizeText = '';
-        setResult('הגלגל מסתובב...', false);
-        var key = pickPrizeKey();
-        var candidates = [];
-        SEGMENTS.forEach(function (k, i) { if (k === key) candidates.push(i); });
-        var idx = candidates[Math.floor(Math.random() * candidates.length)];
-        var step = 360 / SEGMENTS.length;
-        var targetMod = (360 - (idx + 0.5) * step) % 360;
-        var currentMod = ((rotation % 360) + 360) % 360;
-        var delta = (targetMod - currentMod + 360) % 360;
-        rotation += 360 * 6 + delta;
-        if (svg) svg.style.transform = 'rotate(' + rotation + 'deg)';
-        setTimeout(function () {
-            busy = false;
-            hasResult = true;
-            var p = PRIZES[key];
-            if (key === 'none') {
-                setResult('כלום הפעם. הגלגל יתאפס בעוד 24 שעות.', false);
-            } else {
-                var winCode = (window.BLWin && p.code) ? window.BLWin.make(p.code) : '';
-                var codeHtml = winCode ? '<span class="lucky-win-code">קוד זכייה: <b>' + winCode + '</b></span>' : '';
-                if (key === 'slots5') {
-                    addSlotsTickets(5);
-                    setResult('זכית ב־<b>5 כרטיסים לסלוטים</b>! הכרטיסים נוספו אוטומטית ליתרה שלך.' + codeHtml, true);
-                } else if (key === 'med5') {
-                    setResult('זכית בג׳קפוט — <b>5 שקיות רפואי</b>!' + codeHtml, true);
-                } else {
-                    setResult('זכית ב־<b>' + p.full + '</b>!' + codeHtml, true);
-                }
-                lastPrizeText = 'BLACK LABEL — גלגל המזל — ' + p.full + (winCode ? ' — קוד זכייה: ' + winCode : '') + ' — ' + new Date().toLocaleString('he-IL');
-                copyBtn.classList.add('show');
-                copyBtn.textContent = 'העתקת הפרס';
-            }
-            refreshLock();
-        }, spinMs);
-    }
-    function openLucky() {
-        modal.classList.add('open');
-        modal.setAttribute('aria-hidden', 'false');
-        document.body.classList.add('modal-open');
-        refreshLock();
-        setTimeout(function () {
-            if (!spinBtn.disabled) spinBtn.focus();
-            else closeBtn.focus();
-        }, 80);
-    }
-    function closeLucky() {
-        modal.classList.remove('open');
-        modal.setAttribute('aria-hidden', 'true');
-        document.body.classList.remove('modal-open');
-    }
-    function copyPrize() {
-        if (!lastPrizeText) return;
-        function fallback() {
-            var ta = document.createElement('textarea');
-            ta.value = lastPrizeText;
-            ta.setAttribute('readonly', '');
-            ta.style.position = 'fixed';
-            ta.style.left = '-9999px';
-            document.body.appendChild(ta);
-            ta.select();
-            try { document.execCommand('copy'); } catch (e) {}
-            document.body.removeChild(ta);
-        }
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(lastPrizeText).catch(fallback);
-        else fallback();
-        copyBtn.textContent = 'הפרס הועתק ✓';
-        clearTimeout(copyTimer);
-        copyTimer = setTimeout(function () { copyBtn.textContent = 'העתקת הפרס'; }, 1600);
-    }
-
-    buildWheel();
-    refreshLock();
-    setInterval(refreshLock, 1000);
-
-    document.querySelectorAll('[data-lucky-open]').forEach(function (btn) {
-        btn.addEventListener('click', openLucky);
-    });
-    spinBtn.addEventListener('click', spin);
-    copyBtn.addEventListener('click', copyPrize);
-    closeBtn.addEventListener('click', closeLucky);
-    modal.addEventListener('click', function (e) { if (e.target === modal) closeLucky(); });
-    document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && modal.classList.contains('open')) closeLucky();
-    });
-
-    var wheelParam = /[?&]wheel=1/.test(location.search);
-    var seen = false;
-    try { seen = sessionStorage.getItem(SESSION_KEY) === '1'; } catch (e) {}
-    if (wheelParam) {
-        try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (e) {}
-        setTimeout(openLucky, 150);
-    } else if (!seen) {
-        try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (e) {}
-        setTimeout(openLucky, 1100);
-    }
-})();
-</script>
 </body>
 </html>
