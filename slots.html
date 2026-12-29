@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#123B2A">
+<title>BLACK LABEL — סלוטים · כרטיס = ₪5</title>
+<meta name="description" content="סלוטים של BLACK LABEL — שלושה גלגלים, כרטיס משחק ב־₪5 וסיבוב אחד. טוענים קוד כרטיס ומשחקים.">
+<meta property="og:title" content="BLACK LABEL — סלוטים">
+<meta property="og:description" content="שלושה גלגלים. כרטיס = ₪5 = סיבוב אחד.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='4' fill='%23123B2A'/%3E%3Ctext x='32' y='46' font-family='Arial,sans-serif' font-size='26' font-weight='800' text-anchor='middle' fill='%23DDF247'%3EBL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --paper: #F1EDE3;
+        --paper-2: #E8E2D4;
+        --card: #FBF8F0;
+        --inner: #F5F1E7;
+        --ink: #10150F;
+        --ink-2: #394035;
+        --muted: #6D7266;
+        --line: #D8D2C2;
+        --line-strong: #B9B3A2;
+        --green: #123B2A;
+        --green-2: #1B5038;
+        --lime: #DDF247;
+        --lime-2: #C9E33A;
+        --orange: #C24A18;
+        --white: #FFFDF7;
+        --radius: 4px;
+        --wrap: 1240px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+        background: var(--paper); color: var(--ink);
+        font-family: 'Heebo', 'Segoe UI', sans-serif;
+        font-size: 16px; line-height: 1.5;
+        -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    body::before {
+        content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.035;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    button { font: inherit; }
+    ::selection { background: var(--lime); color: var(--green); }
+    .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 32px; position: relative; z-index: 1; }
+    .skip {
+        position: absolute; right: 16px; top: -80px; z-index: 200;
+        background: var(--green); color: var(--lime); padding: 10px 16px;
+        border-radius: 2px; text-decoration: none; font-weight: 700; font-size: 0.8rem;
+    }
+    .skip:focus { top: 12px; }
+
+    /* header */
+    .topbar {
+        position: sticky; top: 0; z-index: 80;
+        background: rgba(241, 237, 227, 0.94);
+        -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+    .brand-mark {
+        width: 32px; height: 32px; border-radius: 2px; background: var(--green); color: var(--lime);
+        display: grid; place-items: center; font-family: 'Space Grotesk', sans-serif;
+        font-size: 0.72rem; font-weight: 700; letter-spacing: -0.02em;
+    }
+    .brand-name { font-size: 0.92rem; font-weight: 800; letter-spacing: 0.09em; line-height: 1.1; }
+    .brand-name small {
+        display: block; font-family: 'Space Grotesk', sans-serif; font-size: 0.55rem;
+        font-weight: 600; letter-spacing: 0.16em; color: var(--muted); margin-top: 3px;
+    }
+    .wallet-pill {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: var(--green); color: var(--white); border: 1px solid var(--green);
+        border-radius: 999px; padding: 7px 13px; cursor: pointer;
+        font-size: 0.72rem; font-weight: 700; transition: background 0.18s ease;
+    }
+    .wallet-pill:hover { background: var(--green-2); }
+    .wallet-pill b { font-family: 'Space Grotesk', sans-serif; font-size: 0.95rem; color: var(--lime); line-height: 1; }
+    .nav { border-top: 1px solid var(--line); }
+    .nav-inner { display: flex; align-items: stretch; gap: 26px; height: 46px; overflow-x: auto; scrollbar-width: none; }
+    .nav-inner::-webkit-scrollbar { display: none; }
+    .nav-link {
+        flex-shrink: 0; display: inline-flex; align-items: center; text-decoration: none; color: var(--muted);
+        font-size: 0.78rem; font-weight: 600; border-bottom: 2px solid transparent; padding-top: 2px;
+        transition: color 0.18s ease, border-color 0.18s ease;
+    }
+    .nav-link:hover { color: var(--ink); }
+
+    .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        border: 1px solid transparent; border-radius: 3px; padding: 11px 18px;
+        font-size: 0.78rem; font-weight: 800; cursor: pointer; text-decoration: none;
+        transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .btn-lime { background: var(--lime); color: var(--ink); border-color: var(--lime); }
+    .btn-lime:hover { background: var(--lime-2); }
+    .btn-outline { background: transparent; color: var(--white); border-color: rgba(255, 255, 255, 0.3); }
+    .btn-outline:hover { border-color: var(--lime); color: var(--lime); }
+
+    /* hero */
+    .hero { border-bottom: 1px solid var(--line); }
+    .hero-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; min-height: 560px; }
+    .hero-panel {
+        background: var(--green); color: var(--white); padding: 58px 56px 44px;
+        display: flex; flex-direction: column; justify-content: center;
+        position: relative; overflow: hidden;
+    }
+    .hero-panel::before {
+        content: ""; position: absolute; inset: 0;
+        background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+        background-size: 17px 17px; opacity: 0.55; pointer-events: none;
+    }
+    .hero-panel > * { position: relative; z-index: 1; }
+    .overline {
+        font-family: 'Space Grotesk', sans-serif; font-size: 0.66rem; font-weight: 600;
+        letter-spacing: 0.2em; text-transform: uppercase; color: var(--lime);
+    }
+    .hero h1 {
+        font-size: clamp(3.8rem, 7.1vw, 6.6rem); font-weight: 900; line-height: 0.92;
+        letter-spacing: -0.045em; margin: 16px 0 18px; color: var(--white);
+    }
+    .hero h1 .dot { color: var(--lime); }
+    .hero-lead { font-size: 1.04rem; font-weight: 600; color: var(--white); line-height: 1.55; }
+    .hero-sub { font-size: 0.84rem; color: rgba(255, 253, 247, 0.68); line-height: 1.7; margin-top: 8px; max-width: 430px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .wallet-big {
+        display: flex; align-items: flex-end; gap: 16px; margin-top: 32px;
+        padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .wallet-big > div { display: flex; flex-direction: column; gap: 3px; }
+    .wallet-big span { font-size: 0.68rem; color: rgba(255, 253, 247, 0.64); }
+    .wallet-big b { font-family: 'Space Grotesk', sans-serif; font-size: 2.4rem; line-height: 1; color: var(--lime); }
+    .wallet-note { margin-inline-start: auto; font-size: 0.68rem; color: rgba(255, 253, 247, 0.6); padding-bottom: 4px; }
+    .hero-visual {
+        position: relative; background: var(--paper-2); overflow: hidden;
+        display: grid; place-items: center; padding: 40px;
+    }
+    .hero-visual::before {
+        content: ""; position: absolute; inset: 0;
+        background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+        background-size: 46px 46px; opacity: 0.55; pointer-events: none;
+    }
+    .slot-art {
+        position: relative; z-index: 2; width: min(78%, 360px);
+        background: #0B0F0B; border: 2px solid var(--green); border-radius: 16px;
+        padding: 16px 16px 14px; transform: rotate(-2deg);
+        box-shadow: 18px 18px 0 rgba(18, 59, 42, 0.12), 0 22px 44px rgba(0, 0, 0, 0.2);
+    }
+    .slot-marquee {
+        display: flex; align-items: center; justify-content: space-between; gap: 8px;
+        font-family: 'Space Grotesk', sans-serif; font-size: 0.56rem; font-weight: 700;
+        letter-spacing: 0.16em; color: var(--lime); padding-bottom: 10px;
+    }
+    .slot-marquee i {
+        flex: 1; height: 8px; opacity: 0.85;
+        background: radial-gradient(circle, var(--lime) 2px, transparent 2.6px) 0 0 / 12px 8px repeat-x;
+    }
+    .slot-art-reels {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+        background: var(--green); border-radius: 8px; padding: 12px;
+        box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.55);
+    }
+    .slot-art-reels span {
+        height: 92px; border-radius: 5px; background: linear-gradient(#FBF8F0, #E8E2D4);
+        display: grid; place-items: center; font-size: 2.7rem; line-height: 1;
+        box-shadow: inset 0 8px 12px rgba(0, 0, 0, 0.16), inset 0 -8px 12px rgba(0, 0, 0, 0.16);
+    }
+    .slot-art-reels span.seven { font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: var(--green); font-size: 3.2rem; }
+    .slot-art-bottom {
+        display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+        background: var(--lime); color: var(--ink); border-radius: 5px;
+        padding: 9px 12px; margin-top: 12px;
+    }
+    .slot-art-bottom b { font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; line-height: 1; }
+    .slot-art-bottom span { font-size: 0.64rem; font-weight: 800; letter-spacing: 0.04em; }
+    .slot-stamp {
+        position: absolute; z-index: 3; right: 7%; bottom: 10%; width: 82px; height: 82px;
+        border-radius: 50%; background: var(--green); color: var(--lime); border: 1px dashed var(--lime);
+        display: grid; place-items: center; text-align: center; font-size: 0.6rem; font-weight: 800;
+        line-height: 1.5; transform: rotate(8deg); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    .ticker { background: var(--lime); color: var(--ink); border-bottom: 1px solid var(--green); }
+    .ticker-inner {
+        display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap;
+        padding: 10px 0; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.02em;
+    }
+    .ticker-inner i { font-style: normal; font-size: 0.56rem; color: rgba(16, 21, 15, 0.42); }
+
+    .section { padding: 46px 0 52px; border-bottom: 1px solid var(--line); scroll-margin-top: 120px; }
+    .section-head {
+        display: flex; align-items: flex-end; gap: 18px; padding-bottom: 12px;
+        border-bottom: 1px solid var(--line-strong); margin-bottom: 22px;
+    }
+    .section-num { font-family: 'Space Grotesk', sans-serif; font-size: 0.7rem; font-weight: 700; color: var(--orange); letter-spacing: 0.12em; padding-bottom: 7px; }
+    .section-head h2 { font-size: clamp(2rem, 4.2vw, 3.2rem); font-weight: 900; line-height: 0.95; letter-spacing: -0.045em; }
+    .section-count { font-size: 0.72rem; color: var(--muted); padding-bottom: 5px; }
+    .section-en { margin-inline-start: auto; font-family: 'Space Grotesk', sans-serif; font-size: 0.64rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); padding-bottom: 6px; }
+    .section-intro { font-size: 0.8rem; color: var(--muted); line-height: 1.7; max-width: 66ch; margin: -6px 0 22px; }
+
+    .slot-card {
+        max-width: 760px; margin: 0 auto; background: var(--card); border: 1px solid var(--line);
+        border-top: 2px solid var(--line-strong); border-radius: 6px; padding: 26px 26px 22px;
+    }
+    .game-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 6px; }
+    .game-head h3 { font-size: 1.9rem; font-weight: 900; letter-spacing: -0.04em; line-height: 1; }
+    .game-head p { font-size: 0.74rem; color: var(--muted); margin-top: 5px; }
+    .game-en { margin-inline-start: auto; font-family: 'Space Grotesk', sans-serif; font-size: 0.58rem; letter-spacing: 0.18em; color: var(--muted); padding-top: 5px; white-space: nowrap; }
+    .slot-cabinet {
+        max-width: 500px; margin: 18px auto 16px; background: linear-gradient(180deg, #164832, #0D2B1E);
+        border: 2px solid var(--line-strong); border-radius: 16px; padding: 16px 16px 12px;
+        box-shadow: 0 18px 40px rgba(18, 59, 42, 0.2), inset 0 0 0 1px rgba(221, 242, 71, 0.15);
+    }
+    .cabinet-marquee {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        font-family: 'Space Grotesk', sans-serif; font-size: 0.64rem; font-weight: 700;
+        letter-spacing: 0.18em; color: var(--lime); padding: 2px 4px 12px;
+    }
+    .cabinet-marquee i {
+        flex: 1; height: 8px; opacity: 0.9;
+        background: radial-gradient(circle, var(--lime) 2px, transparent 2.6px) 0 0 / 14px 8px repeat-x;
+    }
+    .reels {
+        display: flex; justify-content: center; gap: 12px; padding: 16px; margin: 0 auto;
+        background: #070A07; border: 2px solid rgba(221, 242, 71, 0.35); border-radius: 10px;
+        max-width: 380px; box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.7);
+    }
+    .reel {
+        width: 98px; height: 116px; border-radius: 6px; overflow: hidden;
+        background: linear-gradient(180deg, #FBF8F0 0%, #EFE9DB 50%, #FBF8F0 100%);
+        border: 1px solid rgba(255, 255, 255, 0.4); display: grid; place-items: center;
+        box-shadow: inset 0 10px 14px rgba(0, 0, 0, 0.18), inset 0 -10px 14px rgba(0, 0, 0, 0.18);
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .reel .symbol { font-size: 3.1rem; line-height: 1; display: block; }
+    .reel .symbol.seven { font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: var(--green); font-size: 3.8rem; }
+    .reel.spinning .symbol { animation: slotMove 0.12s linear infinite; }
+    @keyframes slotMove {
+        0% { transform: translateY(-10px); opacity: 0.55; }
+        50% { transform: translateY(10px); opacity: 1; }
+        100% { transform: translateY(-10px); opacity: 0.55; }
+    }
+    .reel.win { border-color: var(--lime); box-shadow: 0 0 0 3px rgba(221, 242, 71, 0.55), 0 0 24px rgba(221, 242, 71, 0.55); }
+    .cabinet-base {
+        text-align: center; font-family: 'Space Grotesk', sans-serif; font-size: 0.58rem;
+        letter-spacing: 0.18em; color: rgba(255, 253, 247, 0.5); padding-top: 11px; text-transform: uppercase;
+    }
+    .game-result {
+        min-height: 52px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+        gap: 4px; background: var(--inner); border: 1px solid var(--line); border-radius: 4px;
+        padding: 10px 14px; font-size: 0.84rem; line-height: 1.5; color: var(--muted); text-align: center;
+    }
+    .game-result b { color: var(--ink); font-weight: 800; }
+    .game-result.win { background: #F4F8DC; border-color: var(--green); color: var(--ink); }
+    .game-btn {
+        width: 100%; margin-top: 12px; padding: 14px 18px; border: 0; border-radius: 4px;
+        background: var(--lime); color: var(--ink); font: inherit; font-size: 0.9rem; font-weight: 900;
+        cursor: pointer; transition: background 0.18s ease, opacity 0.18s ease;
+    }
+    .game-btn:hover { background: var(--lime-2); }
+    .game-btn:disabled { opacity: 0.55; cursor: default; }
+    .paytable { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 18px; }
+    .pay-item {
+        display: flex; align-items: center; justify-content: space-between; gap: 8px;
+        background: var(--inner); border: 1px solid var(--line); border-radius: 3px; padding: 8px 11px;
+        font-size: 0.7rem; color: var(--muted);
+    }
+    .pay-item b { color: var(--ink); white-space: nowrap; }
+    .pay-item span { font-size: 0.86rem; letter-spacing: 1px; white-space: nowrap; }
+    .pay-item.top { border-color: var(--green); background: #F4F8DC; color: var(--ink); }
+    .pay-item.top b { color: var(--green); }
+
+    /* buy tickets */
+    .buy { background: var(--card); }
+    .buy-top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+    .buy-top .btn { background: var(--green); color: var(--white); border-color: var(--green); padding: 10px 15px; font-size: 0.76rem; }
+    .buy-top .btn:hover { background: var(--green-2); }
+    .packages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .package {
+        display: flex; flex-direction: column; align-items: center; text-align: center;
+        background: var(--paper); border: 1px solid var(--line); border-radius: 5px;
+        padding: 18px 14px 14px; position: relative;
+    }
+    .package.hot { border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green); }
+    .package .hot-badge {
+        position: absolute; top: -9px; right: 50%; transform: translateX(50%);
+        background: var(--green); color: var(--lime); font-size: 0.55rem; font-weight: 800;
+        letter-spacing: 0.06em; padding: 3px 8px; border-radius: 2px; white-space: nowrap;
+    }
+    .p-qty { font-size: 0.86rem; font-weight: 800; margin-top: 2px; }
+    .p-price { font-family: 'Space Grotesk', sans-serif; font-size: 2rem; font-weight: 700; letter-spacing: -0.04em; line-height: 1.1; margin-top: 4px; color: var(--ink); }
+    .p-note { font-size: 0.66rem; color: var(--muted); margin: 2px 0 12px; }
+    .p-copy {
+        width: 100%; border: 1px solid var(--green); border-radius: 3px; background: transparent;
+        color: var(--green); font: inherit; font-size: 0.7rem; font-weight: 800; padding: 9px 8px;
+        cursor: pointer; transition: background 0.18s ease, color 0.18s ease;
+    }
+    .p-copy:hover { background: var(--green); color: var(--lime); }
+    .buy-note { font-size: 0.68rem; color: var(--muted); line-height: 1.7; margin-top: 16px; }
+
+    .how { border-bottom: 1px solid var(--line); background: var(--card); }
+    .how-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .how-item { padding: 24px 28px; border-left: 1px solid var(--line); display: flex; gap: 14px; align-items: flex-start; }
+    .how-item:first-child { border-left: 0; padding-right: 0; }
+    .how-item:last-child { padding-left: 0; }
+    .how-num { font-family: 'Space Grotesk', sans-serif; font-size: 0.68rem; font-weight: 700; color: var(--orange); padding-top: 3px; }
+    .how-item b { display: block; font-size: 0.9rem; font-weight: 800; margin-bottom: 3px; }
+    .how-item p { font-size: 0.76rem; color: var(--muted); line-height: 1.65; }
+
+    footer { background: var(--green); color: rgba(255, 253, 247, 0.64); padding: 30px 0; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .footer-brand { color: var(--white); font-size: 0.92rem; font-weight: 900; letter-spacing: 0.09em; }
+    .footer-brand small { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 0.54rem; font-weight: 600; letter-spacing: 0.16em; color: rgba(255, 253, 247, 0.45); margin-top: 4px; }
+    .footer-note { max-width: 560px; font-size: 0.68rem; line-height: 1.7; }
+    .footer-meta { font-size: 0.68rem; line-height: 1.8; text-align: left; }
+    .footer-meta a { color: var(--lime); text-decoration: none; margin-inline-start: 12px; }
+    .footer-meta a:hover { text-decoration: underline; }
+
+    /* ticket modal */
+    .modal {
+        position: fixed; inset: 0; z-index: 300; display: flex; align-items: center; justify-content: center;
+        padding: 20px; background: rgba(7, 11, 8, 0.9);
+        -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+        opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+    }
+    .modal.open { opacity: 1; pointer-events: auto; }
+    .modal-card {
+        position: relative; width: min(92vw, 460px); background: var(--card); color: var(--ink);
+        border: 1px solid var(--line-strong); border-top: 3px solid var(--green); border-radius: 4px;
+        padding: 28px 26px 22px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35); text-align: center;
+    }
+    .modal-close {
+        position: absolute; top: 10px; left: 10px; width: 32px; height: 32px; border-radius: 50%;
+        border: 1px solid var(--line); background: transparent; color: var(--muted);
+        font-size: 1.1rem; line-height: 1; cursor: pointer;
+    }
+    .modal-close:hover { color: var(--ink); border-color: var(--green); }
+    .modal .overline { color: var(--orange); font-size: 0.58rem; }
+    .modal h2 { font-size: 1.9rem; font-weight: 900; letter-spacing: -0.04em; margin-top: 6px; }
+    .modal-sub { font-size: 0.78rem; color: var(--muted); line-height: 1.7; margin: 8px 0 14px; }
+    .ticket-balance {
+        display: flex; align-items: center; justify-content: center; gap: 8px;
+        background: var(--inner); border: 1px solid var(--line); border-radius: 3px;
+        padding: 9px 12px; font-size: 0.76rem; font-weight: 700; margin-bottom: 14px;
+    }
+    .ticket-balance b { font-family: 'Space Grotesk', sans-serif; font-size: 1.35rem; color: var(--green); }
+    #ticketForm { display: flex; gap: 8px; }
+    #ticketInput {
+        flex: 1; min-width: 0; padding: 11px 12px; border: 1px solid var(--line-strong); border-radius: 3px;
+        background: #fff; color: var(--ink); font-family: 'Space Grotesk', monospace; font-size: 0.95rem;
+        font-weight: 600; letter-spacing: 0.05em; text-align: center; direction: ltr; text-transform: uppercase;
+    }
+    #ticketInput:focus { outline: 2px solid var(--lime); outline-offset: 1px; border-color: var(--green); }
+    #ticketForm .btn {
+        padding: 11px 15px; border: 0; border-radius: 3px; background: var(--green); color: var(--white);
+        font: inherit; font-size: 0.78rem; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+    #ticketForm .btn:hover { background: var(--green-2); }
+    #ticketForm .btn:disabled { opacity: 0.55; }
+    .ticket-msg { min-height: 22px; margin-top: 10px; font-size: 0.74rem; font-weight: 700; line-height: 1.5; color: var(--muted); }
+    .ticket-msg.ok { color: var(--green); }
+    .ticket-msg.err { color: var(--orange); }
+    .modal-note { font-size: 0.65rem; color: var(--muted); line-height: 1.65; margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+    body.modal-open { overflow: hidden; }
+
+    @media (max-width: 960px) {
+        .hero-grid { grid-template-columns: 1fr; min-height: 0; }
+        .hero-panel { padding: 46px 32px 38px; }
+        .hero-visual { min-height: 380px; padding: 28px; }
+        .packages { grid-template-columns: repeat(2, 1fr); }
+        .paytable { grid-template-columns: repeat(2, 1fr); }
+        .how-grid { grid-template-columns: 1fr; }
+        .how-item { border-left: 0; border-top: 1px solid var(--line); padding: 20px 0; }
+        .how-item:first-child { border-top: 0; padding-top: 0; }
+        .how-item:last-child { padding-bottom: 0; }
+    }
+    @media (max-width: 640px) {
+        .wrap { padding: 0 18px; }
+        .topbar-inner { height: 58px; gap: 10px; }
+        .brand-name { font-size: 0.82rem; letter-spacing: 0.06em; }
+        .brand-name small { font-size: 0.5rem; letter-spacing: 0.12em; }
+        .brand-mark { width: 28px; height: 28px; font-size: 0.62rem; }
+        .wallet-pill { padding: 6px 10px; font-size: 0.66rem; }
+        .nav-inner { gap: 20px; height: 44px; }
+        .nav-link { font-size: 0.73rem; }
+        .hero-panel { padding: 38px 22px 32px; }
+        .hero h1 { font-size: clamp(3.2rem, 16vw, 4.6rem); }
+        .hero-lead { font-size: 0.94rem; }
+        .hero-sub { font-size: 0.78rem; }
+        .hero-actions { margin-top: 20px; }
+        .hero-actions .btn { flex: 1 1 auto; padding: 11px 13px; font-size: 0.72rem; }
+        .wallet-big { margin-top: 26px; padding-top: 15px; }
+        .wallet-big b { font-size: 2rem; }
+        .wallet-note { font-size: 0.6rem; }
+        .hero-visual { min-height: 330px; padding: 20px; }
+        .slot-art { width: min(84%, 300px); padding: 12px 12px 10px; }
+        .slot-art-reels span { height: 76px; font-size: 2.2rem; }
+        .slot-art-reels span.seven { font-size: 2.7rem; }
+        .slot-stamp { width: 64px; height: 64px; font-size: 0.52rem; right: 5%; bottom: 8%; }
+        .ticker-inner { gap: 9px; padding: 9px 0; font-size: 0.63rem; }
+        .section { padding: 34px 0 40px; }
+        .section-head { gap: 12px; }
+        .section-head h2 { font-size: 2rem; }
+        .section-en { display: none; }
+        .section-count { font-size: 0.65rem; }
+        .slot-card { padding: 18px 14px 16px; }
+        .game-head h3 { font-size: 1.6rem; }
+        .game-en { display: none; }
+        .reels { gap: 7px; padding: 12px 9px; }
+        .reel { width: 78px; height: 98px; }
+        .reel .symbol { font-size: 2.5rem; }
+        .reel .symbol.seven { font-size: 3rem; }
+        .paytable { grid-template-columns: 1fr; }
+        .packages { grid-template-columns: 1fr 1fr; gap: 10px; }
+        .package { padding: 16px 10px 12px; }
+        .p-price { font-size: 1.65rem; }
+        .buy-top .btn { width: 100%; }
+        .modal { padding: 12px; }
+        .modal-card { padding: 24px 18px 18px; }
+        .modal h2 { font-size: 1.6rem; }
+        #ticketForm { flex-direction: column; }
+        #ticketForm .btn { width: 100%; padding: 12px; }
+        .footer-inner { flex-direction: column; align-items: flex-start; gap: 14px; }
+        .footer-note { max-width: none; }
+        .footer-meta { text-align: right; }
+    }
+    @media (max-width: 380px) {
+        .wrap { padding: 0 14px; }
+        .brand-name { font-size: 0.76rem; }
+        .wallet-pill span { display: none; }
+        .hero-panel { padding: 32px 16px 26px; }
+        .hero h1 { font-size: 2.9rem; }
+        .reels { gap: 5px; padding: 10px 6px; }
+        .reel { width: 68px; height: 88px; }
+        .reel .symbol { font-size: 2.2rem; }
+        .reel .symbol.seven { font-size: 2.6rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+        .reel.spinning .symbol { animation: none !important; }
+    }
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#game">דלג למשחק</a>
+
+<header class="topbar">
+    <div class="wrap topbar-inner">
+        <a class="brand" href="index.html" aria-label="BLACK LABEL — חזרה למחירון">
+            <span class="brand-mark">BL</span>
+            <span class="brand-name">BLACK LABEL<small>SLOTS · 2026</small></span>
+        </a>
+        <button class="wallet-pill" type="button" data-open-tickets aria-label="טעינת כרטיסים">
+            <span>כרטיסים</span><b data-ticket-count>0</b>
+        </button>
+    </div>
+    <nav class="nav" aria-label="ניווט בסלוטים">
+        <div class="wrap nav-inner">
+            <a class="nav-link" href="#game">המשחק</a>
+            <a class="nav-link" href="#buy">קניית כרטיסים</a>
+            <a class="nav-link" href="#how">איך זה עובד</a>
+            <a class="nav-link" href="index.html?wheel=1">גלגל מזל</a>
+            <a class="nav-link" href="index.html">המחירון</a>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-grid">
+            <div class="hero-panel">
+                <span class="overline">BLACK LABEL / SLOTS</span>
+                <h1 id="hero-title">סלוטים<span class="dot">.</span></h1>
+                <p class="hero-lead">כרטיס = ₪5 = סיבוב אחד.</p>
+                <p class="hero-sub">שלושה גלגלים, זכיות בכרטיסים נוספים. טוענים קוד כרטיס ומשחקים — הכרטיסים נשמרים בדפדפן הזה.</p>
+                <div class="hero-actions">
+                    <button class="btn btn-lime" type="button" data-open-tickets>טעינת קוד כרטיס</button>
+                    <a class="btn btn-outline" href="#game">למשחק</a>
+                    <a class="btn btn-outline" href="index.html">למחירון</a>
+                </div>
+                <div class="wallet-big">
+                    <div><span>יתרת כרטיסים</span><b data-ticket-count>0</b></div>
+                    <span class="wallet-note">כרטיס = ₪5 · סיבוב אחד</span>
+                </div>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+                <div class="slot-art">
+                    <div class="slot-marquee"><span>BLACK LABEL</span><i></i><span>SLOTS</span></div>
+                    <div class="slot-art-reels">
+                        <span class="seven">7</span><span>💎</span><span class="seven">7</span>
+                    </div>
+                    <div class="slot-art-bottom"><b>₪5</b><span>כרטיס = סיבוב</span></div>
+                </div>
+                <span class="slot-stamp">1 סיבוב<br>לכרטיס</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="ticker">
+        <div class="wrap ticker-inner">
+            <span>סלוטים</span><i>✦</i><span>כרטיס = ₪5</span><i>✦</i><span>סיבוב אחד</span><i>✦</i><span>זכיות בכרטיסים</span>
+        </div>
+    </div>
+
+    <section class="section" id="game" aria-labelledby="game-title">
+        <div class="wrap">
+            <div class="section-head">
+                <span class="section-num">01</span>
+                <h2 id="game-title">המשחק</h2>
+                <span class="section-count">3 גלגלים</span>
+                <span class="section-en">SLOTS</span>
+            </div>
+            <div class="slot-card">
+                <div class="game-head">
+                    <div><h3>סלוטים BLACK LABEL</h3><p>כל סיבוב עולה כרטיס אחד. שלושה גלגלים — 2 זהים או 3 זהים מזכים בכרטיסים.</p></div>
+                    <span class="game-en">3 REELS</span>
+                </div>
+                <div class="slot-cabinet">
+                    <div class="cabinet-marquee"><span>BLACK LABEL</span><i></i><span>SLOTS</span></div>
+                    <div class="reels" id="reels" aria-label="גלגלי הסלוטים">
+                        <div class="reel"><span class="symbol">🍒</span></div>
+                        <div class="reel"><span class="symbol">💎</span></div>
+                        <div class="reel"><span class="symbol">🔔</span></div>
+                    </div>
+                    <div class="cabinet-base">PULL &amp; PLAY · ₪5 A CARD</div>
+                </div>
+                <div class="game-result" id="slotsResult" role="status" aria-live="polite">מוכנים? כל סיבוב עולה כרטיס אחד.</div>
+                <button class="game-btn" id="slotsBtn" type="button">סיבוב — כרטיס 1</button>
+                <div class="paytable" aria-label="טבלת זכיות">
+                    <div class="pay-item top"><span>7 7 7</span><b>5 כרטיסים</b></div>
+                    <div class="pay-item"><span>💎 💎 💎</span><b>4 כרטיסים</b></div>
+                    <div class="pay-item"><span>🔔 🔔 🔔</span><b>3 כרטיסים</b></div>
+                    <div class="pay-item"><span>🍒 🍒 🍒</span><b>2 כרטיסים</b></div>
+                    <div class="pay-item"><span>🍋 / 🍀 ×3</span><b>כרטיס 1</b></div>
+                    <div class="pay-item"><span>2 זהים</span><b>כרטיס 1</b></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section buy" id="buy" aria-labelledby="buy-title">
+        <div class="wrap">
+            <div class="section-head">
+                <span class="section-num">02</span>
+                <h2 id="buy-title">קניית כרטיסים</h2>
+                <span class="section-count">כרטיס = ₪5</span>
+                <span class="section-en">BUY TICKETS</span>
+            </div>
+            <p class="section-intro">כל כרטיס עולה ₪5 ומגיע עם קוד חד־פעמי לסיבוב אחד. בוחרים חבילה, מעתיקים הזמנה ומוסרים למוכר — אחרי התשלום מקבלים קודים ומטעינים אותם כאן.</p>
+            <div class="buy-top">
+                <button class="btn" type="button" data-open-tickets>טעינת קוד כרטיס</button>
+                <span class="section-count">יתרה נוכחית: <b data-ticket-count>0</b> כרטיסים</span>
+            </div>
+            <div class="packages">
+                <div class="package">
+                    <span class="p-qty">כרטיס 1</span>
+                    <span class="p-price">₪5</span>
+                    <span class="p-note">סיבוב אחד</span>
+                    <button class="p-copy" type="button" data-order="BLACK LABEL — הזמנת כרטיסי סלוטים: כרטיס 1 — ₪5" data-order-label="העתקת הזמנה">העתקת הזמנה</button>
+                </div>
+                <div class="package hot">
+                    <span class="hot-badge">הכי משתלם</span>
+                    <span class="p-qty">5 כרטיסים</span>
+                    <span class="p-price">₪25</span>
+                    <span class="p-note">5 סיבובים</span>
+                    <button class="p-copy" type="button" data-order="BLACK LABEL — הזמנת כרטיסי סלוטים: 5 כרטיסים — ₪25" data-order-label="העתקת הזמנה">העתקת הזמנה</button>
+                </div>
+                <div class="package">
+                    <span class="p-qty">10 כרטיסים</span>
+                    <span class="p-price">₪50</span>
+                    <span class="p-note">10 סיבובים</span>
+                    <button class="p-copy" type="button" data-order="BLACK LABEL — הזמנת כרטיסי סלוטים: 10 כרטיסים — ₪50" data-order-label="העתקת הזמנה">העתקת הזמנה</button>
+                </div>
+                <div class="package">
+                    <span class="p-qty">20 כרטיסים</span>
+                    <span class="p-price">₪100</span>
+                    <span class="p-note">20 סיבובים</span>
+                    <button class="p-copy" type="button" data-order="BLACK LABEL — הזמנת כרטיסי סלוטים: 20 כרטיסים — ₪100" data-order-label="העתקת הזמנה">העתקת הזמנה</button>
+                </div>
+            </div>
+            <p class="buy-note">כל כרטיס שווה סיבוב אחד בסלוטים. הכרטיסים נשמרים בדפדפן הזה. אין לך קוד? כרטיסים נמכרים על ידי BLACK LABEL ב־₪5.</p>
+        </div>
+    </section>
+
+    <section class="how" id="how" aria-label="איך זה עובד">
+        <div class="wrap how-grid">
+            <div class="how-item">
+                <span class="how-num">01</span>
+                <div><b>קונים כרטיס ב־₪5</b><p>כל כרטיס מגיע עם קוד חד־פעמי. אפשר לקנות חבילה של 5, 10 או 20 כרטיסים.</p></div>
+            </div>
+            <div class="how-item">
+                <span class="how-num">02</span>
+                <div><b>טוענים את הקוד</b><p>לוחצים על "טעינת קוד כרטיס", מזינים את הקוד ומקבלים סיבוב.</p></div>
+            </div>
+            <div class="how-item">
+                <span class="how-num">03</span>
+                <div><b>משחקים בסלוטים</b><p>כל סיבוב שורף כרטיס אחד. 2 זהים או 3 זהים מזכים בכרטיסים נוספים.</p></div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="wrap footer-inner">
+        <div><div class="footer-brand">BLACK LABEL<small>SLOTS · 2026</small></div></div>
+        <p class="footer-note">המשחקים להנאה. כרטיס = ₪5 · סיבוב אחד. הכרטיסים נשמרים בדפדפן הזה. 21+.</p>
+        <div class="footer-meta">
+            <a href="index.html?wheel=1">גלגל מזל</a>
+            <a href="index.html">למחירון</a>
+            <a href="#top">חזרה למעלה ↑</a>
+        </div>
+    </div>
+</footer>
+
+<div class="modal" id="ticketModal" role="dialog" aria-modal="true" aria-labelledby="ticketTitle" aria-hidden="true">
+    <div class="modal-card">
+        <button class="modal-close" id="ticketClose" type="button" aria-label="סגירה">×</button>
+        <span class="overline">BLACK LABEL / SLOTS</span>
+        <h2 id="ticketTitle">טעינת כרטיס</h2>
+        <p class="modal-sub">כל כרטיס עולה ₪5 ומגיע עם קוד חד־פעמי. הזינו את הקוד שבדף הכרטיס וקבלו סיבוב אחד בסלוטים.</p>
+        <div class="ticket-balance">יתרת כרטיסים: <b data-ticket-count>0</b></div>
+        <form id="ticketForm" autocomplete="off">
+            <input id="ticketInput" type="text" inputmode="text" spellcheck="false" placeholder="BL-XXXX-XXXX" aria-label="קוד כרטיס">
+            <button class="btn" id="ticketSubmit" type="submit">טען כרטיס</button>
+        </form>
+        <p class="ticket-msg" id="ticketMsg" role="status" aria-live="polite"></p>
+        <p class="modal-note">הכרטיסים נשמרים בדפדפן הזה. אין לך קוד? כרטיסים נמכרים על ידי BLACK LABEL ב־₪5.</p>
+    </div>
+</div>
+
+<script>
+(function () {
+    'use strict';
+
+    const VALID_HASHES = new Set(["34d0b811de7fc8494dad7ebe173c48304e8f696c9f8167423379d83b370f5a09","cb2f25630f771b4fa12bcc7e26fdfad967fb7e2cf30a6aef1d8f3385c6445892","d74fce3fd80efee738ca21dcdbb7075ec5c17e452edb58a39a8492922add2fc6","15d6f60b071c808ea5d8ade4b4ff0e86cc9fd896b6e2173fb4171ae24589d554","c3cc6aa1132b7f640a8b494cff1d60d374e90e96366b30fc275db148cd086be1","3ccec66ea55bee485586baa4918fcf09fede44d7f569ee30386b9c6d44ad27a7","fdf6dec227dab99be903b2b70c4ec8c5fe011ea63a56b6355c049dd0013a0b00","b5c0d772b4888a27d1f04e1481e91c9e78658c510dd272409b4e8f294d4b7cd9","714bb8ce61b1afde8ccd7f3617498dddf78ee7a01d44415fd26d5038c0bcec9e","7f3a2994070688948c325217295c035891da2f86733c2f7aa33060f84b678880","e1a80840253d232e5457ca106d05f392fd1f44ee8d0513138def7e6acd2a1637","924721ca282944ff573be05c6dff3185da6f77858de0fa371a329b847e698547","4290c6acc4935a63940c1475379ad0b586f56a8ee0c57f70449bbb91b2b3a073","1a94e3a8119f67fc7bb43430630611503dd01ad0c239927424a329f0d7ca1dfa","18e5881407954774a1da38750886abffab7ae25e1d5bb5252a5e4ff1b5bcef7d","22ecc1d8b2b7d9cee498ca946a6c6d212e781cc8f28f9e1483fcb16467de1770","b223f3a127b9e4080486b90d2aff235742787c4d8f9b093b7064186b25d79364","2f5839675ae3f2e32ab945629fa29d08ad8bdbdc9ff492910b09b0c95e3495d7","01690d9322d1e74e4edac40e42e88e6c3369f13e3f5631ca8de0f0c577c552bb","8d34f2e47734ca79cc857e831424dfbef9995c9e72078c5711abb49a04a7becf","45a992aba3acddd1eb881f2ec3d101d700258084c6e41ab3854b58a6fdee96f6","cdaac94342bd7cc22bdc0ce9ae240174b69f811e565251b373d4114bfbf70be7","21654b5674b4bd1f7167125b1bfbbbf5d983103c47baf518ff8cd95f66856244","926395baf9d55998c859a8e0e1c0000dd0288481ae87327b4bb15338e3bdf341","cf0708d4b554ae17826d97d447141db51497462bfa0a42d760e0473e82d65a8e","b38e5ea1ec72a4f0ca7655c5e3f05769524cc6c916d0af5d5e24a7638f954eeb","ee3904ac21854de5d7844d0215f2f074b0fcfc219bfe31da2f548d0349e5544a","d113dc3439a438776214e027b81a18b4391301931ef7fbbb17940c7273a76b1e","74029dd8a04f5d76fca6f7896b7a1165262f7155cf1d2caee404e5262f1c8eff","dda06d6703ebb9a496a9a080697a8b1292e9ea8e52204b0da40a119d40511180","523d3692bb13a3fcf3b9905bc8b0cab906d927ab6d03f674d45c639ec398b574","dd6bf4adf2d274dc9cf3cfaa4d357077d5d30c748da5309c79e221e4aa6a0457","2dacb409371d61af3179683d213e3e217463f1e17cdd35f04ef60bb1ff538a14","c09b18dadcb33ee027f8f9749a3c16edbccc25ffde9250e94efd241eaaeecb20","8f259b5d1514bda5fdcfa41e41d019204a9232d541235c9b91c72f69c254caba","7867c6fe003ab7f86437b5a965b2f013c1a593da75055dfbf7a9eb930aa139d3","cf7a3e3ff26ec29c9548d41d292ff92aeff5996c72d7410a30bbe0b34afa9b5b","52fa0e71629f398a83bf759eb2e3f31b1decf658d2ee4fecc0c11ab92c5ad8ea","cd7bdbae4099e618cc16230eb9cb24df9432c8566e18ad394c12dd996cfaa900","d2ece5e826bdd2cff9a842830e5aebfe3a16d69eed67cc8e738a729de279935c","bba80dd2c4b02e4678dcf8b85285304eb24c6b1079c26c41a89a726b5ac974ad","c4b6379967426639c04110cecf36307151359b96124a8074f72d0e1e87de8625","c919388337268717478f8f4f3eb145c6e6c3028c826141defe6542c3fc400111","cd37cfa07560d801e31a0bf80160fbd0a3decacadb78ac6f9026956025e3ea94","23201e5599fd8b65c186a49e3149bf9fa154514cc038668c685669f35ef09dc0","d835337c40dcb8785cf622687b51268a45090e53f63e99491590fc6464061d57","fd1578344f6b7f9118c3741e03bb5c33a27b7e771ae533e5641ae4172c58850b","d8cc5945540a832e78b7bef1338502de6a1885eda0402f2c90ede8b381acc56c","5b9d3ea2d87fdcf227a5c7a997150739761e3e26c54be0f9b152587cc97650c4","6788f018d4b74cbc6a2223a017c947eb29bba73718f364f47014d8252a215e4c","f0121b8bd8080d08741d3796e5550ef0dbbfe91b9d7ba0b76c949cccc3a4a260","c3559e4e3a22bad6af07f8cbe2bc4460b168c1cc8e44b1ec7c7095350afaafc3","3f7f1bc8be7cf96e85ddbb9dd870141ac33a0a3caecd42ef98a2077083eeef4a","ea6e100e2ca8fb5245e552ccd6fe9d4bd7aecdc541b845216eaad612f5fbe2d9","da99d15644dd181731d35bd560dc69f51a98aa109cc5af51f79e15a2bdbfcf8c","23eb0ce48b9794c5d0a56b781e1fcf7cc2eee97c6722f40bb9654d8ab2e3f0c7","d5cfa30b0699c32a54dbd92e782936a7ade9542e059cc91ae77a7c8b3aa9f90c","65563a6587b95a79d53c35ad60c111517f568def1caa2888b369359ca9c6bc71","f1189272a3cbdbabe3a85ea4c6db7823d603d6816fc3e3b9946e55e78fde9d5e","7a7601b549689d3fba5b331f355e893097bbea4210806d15e481adf2ea89e19f","52adc45916f30a83db116cd862b9f23a245f894fa785e5100e8cf7b28a979d91","968c5e1f4b6bd55072ae7171c2db94fc1d1b0c3d40d1aec4eeb9e3ce136baf8c","eef33455e12a9c8072cedc516c68fee7cc5d36846216e25c4d0e1f871edddf37","30feac31be8a4d6b56b64aa737710b7f10747a8de35e414896781d26f82783e0","65258b9c354ef39380efb7befc975b2b9fe56e42cbf51e7eed42f8bf913ffb3a","b0a0ab8d3bf974ef371d98d7a91322e66df7376ba88c0ee34c16568707b6a1a0","86db0ddc1124e49f20925a2fa4ec17f4f7f33afcd2e8b41ba87291e1e27581ee","c15d8939d88c614cb40b0a2d11da5cdb893be1296bbec07f5c748eeeea218be5","d846556acc2d52f0e2eabb058771fc12d6885ef3e06dc975ac1d91662f7d25b0","33e67434275a0d5eca91f080776d41e58cbc334fbe39cb3773e3dd21252ecd73","691282f1cde5c64cbb8b73a6ec65a2a4cabb7db779faab2b75d8cc331485cbbd","1632a4f30d57367706d74ebdadbdf776176a8ff779d0403b0a525ffadf9a770f","8471e4b3a8840ba8e310ff56590bd810cd23f0284ff5cb59fc3b98f8f3dbd85b","38eaba1363f7a2294574c1510dee7069cbc175c53d65330c510538f76ac6caae","b310bf6f487b93afa74633aa8c15af896043776d80868d0978ee9f3f87fb74b8","3d6c1d6bd2bdb02c47ee3c493545fbeb7bcdf030361a49107fafe6836af0e9d5","180751ec9483d99504357d214333fb874d0f24b005d79c36f34e9ccc8898326a","de3e6337201ea4797b0dd8830ff3fad5c5f0c4e4039a7b335ffe4643f05c13a6","948c7db3db01ad4ff453a58e3fe65ae3a6b2358f94e0239f87c26911b9145df0","1944a173cda20733445ab4701e26cce3d1a758ed85124eb996ff2b09fe5e0ad0","443b7ff081e72c7d3b2d4ab1a0858c0f1aba415d24b82e6e16196e1d741e0956","72a427c76bb61ebb44cfafd44b4c734866d52825b41a9eb7fa44dc33a4139177","43c48e2df7b7779552301691010159634246f29eebb0e9f42cd600d93244cee2","147c2b2f5aa44999b5a70b44d958a59fd6313ff8f7e853d368b46259dbd369fb","01b194b38268924546a8cb04237968d87045169370e5457ecb440a199ad40e62","72779a19d2384d7e9d1b88c92d1d60dc3c00b2c8785c13f25f3eff5a0ae1892f","7aabc8b31aacee92641426c80a1a6f0e1fc45b4a3e68b209ab2c6c778b076e41","695802d0e5a4b6f4355b0c27065c504d2ac7a2f4f326b4a2122805eb46842f0a","c4bbb695cb6a1664100d2f851be4ea4a776d38b620b3c912d5c99131c843efbb","924fa0538d69984ea4f827a46f6a6e63fb1a67bd13fbe6afc08ad77e80bf84f8","ee28ef4ea51067b245173bab7c77a46a756b0c7b996fb3e676fbe442cb8497d3","56dd059984315791b30f6938aad324bc13d1b512cd1d38d8bddb6c9596cae096","f8e858b71377527a64c1a444ed3ec3c6594ce56ff6ae5d9f55e2a592c7b8f710","2c8a6da87f0e996d49b99d91944c87acdd8741045df2a6b47e829ce25247434b","84ae0905ce0e674089a0168f83e854e6f21d23aa012f7afbdf0e049cb2befd69","c5b87822d4c428bc9ab1a52527b54e92bb13a52807685937bd25f8cf7d252005","5046738a7cf7732bd03dde2d903aa97dfddd1c66b2c0ba5df0f856974beebf25","bf73c4ab0c7fafe88d78c0675bd5c5bdd3651579462a3cbc01f460d7cc2bb0ea","eb758b2053732c2b6fdfc237a86ce711ab6d3639592adc70a8ac5e97669cb513","4b76cc059d6432763c117e6a422d210be748d63a6954779a9081ac7429ffc438","c69e2fae33e34fde866c7a19810f3d047b55c663e7e824e9c5a153820bcb6299","17816140a62809e87387e6dd891d630eab2f16e0c79ecd4b10788d6db9d62c8d","ccc13042a3abe14563fe9d3d2791f18437319ef04193634fe1194e3ab80f3b83","e6e9c51bfd9749dfb0dd9c63ed2c4cb5173f0a12d8f4a56380e7a06a31e91da3","089a2b8c68bdea8eb8b9afd8d791636805f9cfde677b0cef23545b5838a4dbaf","1b2f285fa94ddda665f1dbcf652aaeb7e7685c6ae99b6506a48c9bd0e29ccbc8","3ef6fc9c65d45019d676245ce3ecc5a42a63ec7652feef299c188b351aa741cc","caa574703743b3ef81c25b2c193810900b660fa2e0d2405aaf7e74b505655e14","9e68fbabd418a9247c159b7e59dff22d876f4125fffd47f3a83637244e951ad9","8cd03f589bac535dfbd393492a59f6449655512dfa1010deb232bb299191181d","d123ec60566d95e860327944fb38ac90a1dd8926375cacf8bb4fb34312816d00","c87dea94f26af3ac20a0f1a2beea51644b98c4a3583ca80ef46a6bdd50148208","833889c3db7fbc1791f452dd14af5f95fe3078133dd5078838c9d062bd3b31ae","aebafe1ab90185303f7c16040eff693b89dfafc644d0c0d666b9ffe59e140f6e","96087c93c6d9b3fb00ddcabf5876f82f4a7ec8470b9473eec7137d0c7257ad18","2ed3d811f32c7d71b348485f7c7385325ffaaca40333f20701097be369dad9a7","3913af2cd667117786779919ff08c5a0dd5e8425fd55efa60dbfe207414efbac","7fee844472a5c101ef329893fcd5dca65ec079035e8e2043a6e310921846a73f","4c74fdf007153b0b4eec594e7e657e429e6f1d151cffbc365f454031665a7689","00ae600c73e43c6f33723cd483ee4875eea687c453cb7c11c2e4da33aa309414","72c31f87ba2edc5799bbf2ffcd43914679e5c81c5ce5a4575ed08f6a1f3d7aa5"]);
+    const TICKETS_KEY = 'bl_tickets_v1';
+    const USED_KEY = 'bl_used_codes_v1';
+
+    let tickets = 0;
+    try { tickets = parseInt(localStorage.getItem(TICKETS_KEY) || '0', 10) || 0; } catch (e) {}
+    if (tickets < 0) tickets = 0;
+    let usedCodes = [];
+    try {
+        const raw = localStorage.getItem(USED_KEY);
+        usedCodes = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(usedCodes)) usedCodes = [];
+    } catch (e) { usedCodes = []; }
+
+    function saveTickets() { try { localStorage.setItem(TICKETS_KEY, String(tickets)); } catch (e) {} }
+    function saveUsed() { try { localStorage.setItem(USED_KEY, JSON.stringify(usedCodes)); } catch (e) {} }
+
+    function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+    }
+    function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(function () { fallbackCopy(text); });
+        else fallbackCopy(text);
+    }
+
+    const slotsBtn = document.getElementById('slotsBtn');
+    const slotsResult = document.getElementById('slotsResult');
+    let slotsBusy = false;
+
+    function updateButtons() {
+        if (!slotsBusy) slotsBtn.textContent = tickets > 0 ? 'סיבוב — כרטיס 1' : 'אין כרטיסים — טען קוד';
+    }
+    function updateWallet() {
+        document.querySelectorAll('[data-ticket-count]').forEach(function (el) { el.textContent = String(tickets); });
+        updateButtons();
+    }
+    function setTickets(n) { tickets = Math.max(0, n); saveTickets(); updateWallet(); }
+
+    // ticket modal
+    const ticketModal = document.getElementById('ticketModal');
+    const ticketInput = document.getElementById('ticketInput');
+    const ticketForm = document.getElementById('ticketForm');
+    const ticketMsg = document.getElementById('ticketMsg');
+    const ticketSubmit = document.getElementById('ticketSubmit');
+    const ticketClose = document.getElementById('ticketClose');
+
+    function setTicketMsg(text, type) {
+        ticketMsg.textContent = text || '';
+        ticketMsg.className = 'ticket-msg' + (type ? ' ' + type : '');
+    }
+    function openTickets(message) {
+        ticketModal.classList.add('open');
+        ticketModal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+        setTicketMsg(message || '', message ? 'err' : '');
+        updateWallet();
+        setTimeout(function () { ticketInput.focus(); }, 80);
+    }
+    function closeTickets() {
+        ticketModal.classList.remove('open');
+        ticketModal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+    }
+    document.querySelectorAll('[data-open-tickets]').forEach(function (btn) {
+        btn.addEventListener('click', function () { openTickets(); });
+    });
+    ticketClose.addEventListener('click', closeTickets);
+    ticketModal.addEventListener('click', function (e) { if (e.target === ticketModal) closeTickets(); });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && ticketModal.classList.contains('open')) closeTickets();
+    });
+
+    function normalizeCode(code) { return String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+    async function sha256Hex(text) {
+        const data = new TextEncoder().encode(text);
+        const buf = await crypto.subtle.digest('SHA-256', data);
+        return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+    }
+    function ticketWord(n) { return n === 1 ? 'כרטיס אחד' : n + ' כרטיסים'; }
+
+    ticketForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const raw = ticketInput.value.trim();
+        if (!raw) { setTicketMsg('הזן קוד כרטיס.', 'err'); ticketInput.focus(); return; }
+        if (!window.crypto || !crypto.subtle) { setTicketMsg('הדפדפן לא תומך בטעינת קודים. נסה דפדפן אחר.', 'err'); return; }
+        ticketSubmit.disabled = true;
+        try {
+            const hash = await sha256Hex(normalizeCode(raw));
+            if (!VALID_HASHES.has(hash)) {
+                setTicketMsg('קוד לא תקין. בדוק שהקוד הוקלד נכון.', 'err');
+            } else if (usedCodes.indexOf(hash) !== -1) {
+                setTicketMsg('הקוד הזה כבר נוצל בדפדפן הזה.', 'err');
+            } else {
+                usedCodes.push(hash); saveUsed();
+                setTickets(tickets + 1);
+                ticketInput.value = '';
+                setTicketMsg('הכרטיס נטען! יש לך עכשיו ' + ticketWord(tickets) + '. אפשר לסגור ולשחק.', 'ok');
+                ticketInput.focus();
+            }
+        } catch (err) {
+            setTicketMsg('לא הצלחתי לבדוק את הקוד. נסה שוב.', 'err');
+        }
+        ticketSubmit.disabled = false;
+    });
+
+    // order-copy buttons
+    document.querySelectorAll('[data-order]').forEach(function (btn) {
+        const label = btn.getAttribute('data-order-label') || 'העתקת הזמנה';
+        btn.addEventListener('click', function () {
+            copyText(btn.getAttribute('data-order') || '');
+            btn.textContent = 'הועתק ✓';
+            setTimeout(function () { btn.textContent = label; }, 1500);
+        });
+    });
+
+    // slots
+    const SYMBOLS = ['7', '💎', '🔔', '🍒', '🍋', '🍀'];
+    const PAYOUT = { '7': 5, '💎': 4, '🔔': 3, '🍒': 2, '🍋': 1, '🍀': 1 };
+    const reels = Array.prototype.slice.call(document.querySelectorAll('#reels .reel'));
+    function randSymbol() { return SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)]; }
+    function setReel(reel, sym) {
+        const el = reel.querySelector('.symbol');
+        el.textContent = sym;
+        el.classList.toggle('seven', sym === '7');
+    }
+    function clearReelWins() { reels.forEach(function (r) { r.classList.remove('win'); }); }
+
+    function spinSlots() {
+        if (slotsBusy) return;
+        if (tickets < 1) { openTickets('אין לך כרטיסים. הזן קוד כרטיס כדי לקבל סיבוב.'); return; }
+        setTickets(tickets - 1);
+        slotsBusy = true;
+        slotsBtn.disabled = true;
+        slotsBtn.textContent = 'הגלגלים מסתובבים...';
+        slotsResult.classList.remove('win');
+        slotsResult.textContent = 'הגלגלים מסתובבים...';
+        clearReelWins();
+        const intervals = [];
+        reels.forEach(function (reel, i) {
+            reel.classList.add('spinning');
+            intervals[i] = setInterval(function () { setReel(reel, randSymbol()); }, 70 + i * 15);
+        });
+        const finalSymbols = [randSymbol(), randSymbol(), randSymbol()];
+        const stops = [1100, 1600, 2100];
+        reels.forEach(function (reel, i) {
+            setTimeout(function () {
+                clearInterval(intervals[i]);
+                reel.classList.remove('spinning');
+                setReel(reel, finalSymbols[i]);
+                if (i === reels.length - 1) finishSlots(finalSymbols);
+            }, stops[i]);
+        });
+    }
+
+    function finishSlots(symbols) {
+        const counts = {};
+        symbols.forEach(function (s) { counts[s] = (counts[s] || 0) + 1; });
+        let payout = 0;
+        let winIdx = [];
+        const allSame = symbols[0] === symbols[1] && symbols[1] === symbols[2];
+        if (allSame) {
+            payout = PAYOUT[symbols[0]] || 0;
+            winIdx = [0, 1, 2];
+        } else {
+            Object.keys(counts).forEach(function (s) {
+                if (counts[s] === 2) {
+                    payout = 1;
+                    symbols.forEach(function (sym, i) { if (sym === s) winIdx.push(i); });
+                }
+            });
+        }
+        if (payout > 0) {
+            setTickets(tickets + payout);
+            winIdx.forEach(function (i) { reels[i].classList.add('win'); });
+            slotsResult.classList.add('win');
+            slotsResult.innerHTML = payout === 1 ? 'זכית ב־<b>כרטיס אחד</b>!' : 'זכית ב־<b>' + payout + ' כרטיסים</b>!';
+        } else {
+            slotsResult.textContent = 'אין זכייה הפעם. נסה שוב עם כרטיס נוסף.';
+        }
+        slotsBusy = false;
+        slotsBtn.disabled = false;
+        updateButtons();
+    }
+
+    slotsBtn.addEventListener('click', spinSlots);
+
+    updateWallet();
+    window.addEventListener('storage', function (e) {
+        if (e.key === TICKETS_KEY) { tickets = parseInt(e.newValue || '0', 10) || 0; updateWallet(); }
+    });
+})();
+</script>
+</body>
+</html>
